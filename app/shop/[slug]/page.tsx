@@ -121,7 +121,8 @@ export default async function ProductPage({ params }: Props) {
                 {formatPrice(product.price)}
               </span>
               <span className="text-muted">
-                · No. {product.number} · about {site.barWeight}
+                · No. {product.number} ·{" "}
+                {product.weight ? `${product.weight} g` : `about ${site.barWeight}`}
               </span>
             </p>
             <p

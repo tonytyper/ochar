@@ -40,7 +40,7 @@ export default function ProductImage({
   return (
     <Label
       tone={product.tone}
-      tilt={TILTS[(product.number - 1) % TILTS.length]}
+      tilt={TILTS[(parseInt(product.number, 10) || 0) % TILTS.length]}
       className={className}
       title={product.name}
       line={`No. ${product.number}`}

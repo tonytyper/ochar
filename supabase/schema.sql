@@ -8,7 +8,8 @@
 
 create table if not exists public.products (
   id          uuid primary key default gen_random_uuid(),
-  number      integer,                      -- the soap's number, as written on its box
+  number      text,                         -- the soap's number, as written on its box: 37, 22K
+  weight      integer,                      -- grams, if the bar has been weighed
   slug        text unique,                  -- the url: /shop/<slug>. made from name and number if empty
   name        text not null,
   description text,                         -- the short summary shown under the name
@@ -26,7 +27,10 @@ create table if not exists public.products (
 );
 
 -- for a products table that was already there: adds whatever it's missing
-alter table public.products add column if not exists number integer;
+alter table public.products add column if not exists number text;
+-- numbers were whole numbers once. 22K and 22P need text
+alter table public.products alter column number type text using number::text;
+alter table public.products add column if not exists weight integer;
 alter table public.products add column if not exists slug text;
 alter table public.products add column if not exists name text;
 alter table public.products add column if not exists description text;

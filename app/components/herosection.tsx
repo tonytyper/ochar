@@ -4,11 +4,12 @@ import { inWords, site } from "@/lib/site";
 import HeroCarousel from "./herocarousel";
 import { Label } from "./productart";
 
-// box shots only (the first photo of each bar), so no ingredient labels
+// box shots only (the first photo of each bar), so no ingredient labels. only
+// bars that can be bought, and no more than a dozen
 export default function HeroSection({ products }: { products: Product[] }) {
   const slides = products
-    .filter((product) => product.image)
-    .sort((a, b) => Number(!a.in_stock) - Number(!b.in_stock))
+    .filter((product) => product.image && product.in_stock)
+    .slice(0, 12)
     .map((product) => ({
       src: product.image as string,
       name: product.name,

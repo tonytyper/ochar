@@ -13,8 +13,10 @@ export interface Tone {
 export interface Product {
   id: string;
   slug: string;
-  // the soap's number, as written on its box (#37)
-  number: number;
+  // the soap's number, as written on its box: "37", or "22K" for a variant
+  number: string;
+  // grams, when the bar has been weighed
+  weight: number | null;
   name: string;
   summary: string;
   ingredients: string[];
@@ -56,7 +58,8 @@ interface ProductRow {
   ingredients?: string[] | string | null;
   image_url?: string | null;
   gallery?: string[] | null;
-  number?: number | null;
+  number?: number | string | null;
+  weight?: number | null;
   status?: string | null;
   quantity?: number | null;
   // older tables only had this. used when there is no status column
@@ -91,7 +94,7 @@ function toStatus(row: ProductRow): SoapStatus {
 }
 
 function fromRow(row: ProductRow, index: number): Product {
-  const number = row.number ?? index + 1;
+  const number = String(row.number ?? index + 1);
   const status = toStatus(row);
   const quantity = row.quantity ?? null;
   const tone =
@@ -103,6 +106,7 @@ function fromRow(row: ProductRow, index: number): Product {
     id: String(row.id),
     slug: row.slug || `${slugify(row.name)}-${number}`,
     number,
+    weight: row.weight ?? null,
     name: row.name,
     summary: row.description || "",
     ingredients: toList(row.ingredients),
@@ -185,9 +189,6 @@ const BASE = [
   "Water",
 ];
 
-// PLACEHOLDER: no prices yet, so every bar is $12 until there are real ones
-const PRICE = 12;
-
 // the catalogue, used until there's a supabase products table. names, numbers,
 // quantities and status come from the stock list; ingredients from the labels
 const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
@@ -204,7 +205,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Universal blue mica",
       "Rose and Hiqili scent",
     ],
-    price: PRICE,
+    price: 6.99,
     status: "for-sale",
     quantity: 8,
     image_url: "/products/rose-34-1.jpg",
@@ -225,7 +226,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Fruit green mica",
       "Activated charcoal",
     ],
-    price: PRICE,
+    price: 6.99,
     status: "for-sale",
     quantity: 8,
     image_url: "/products/ocean-breeze-37-1.jpg",
@@ -246,7 +247,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Fruit green mica",
       "Red mica",
     ],
-    price: PRICE,
+    price: 6.99,
     status: "for-sale",
     quantity: 11,
     image_url: "/products/sweet-tobacco-50-1.jpg",
@@ -268,7 +269,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Blue mica",
       "Lavender scent",
     ],
-    price: PRICE,
+    price: 5.99,
     status: "for-sale",
     quantity: 10,
     image_url: "/products/lavender-38-1.jpg",
@@ -292,7 +293,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Water",
       "Sodium lactate",
     ],
-    price: PRICE,
+    price: 8.99,
     status: "for-sale",
     quantity: 9,
     image_url: "/products/neem-2-1.jpg",
@@ -313,7 +314,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Lemon yellow mica",
       "Titanium dioxide",
     ],
-    price: PRICE,
+    price: 6.99,
     // the stock list doesn't say. assumed for sale
     status: "for-sale",
     quantity: 10,
@@ -335,7 +336,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Purple rose mica",
       "Red-blue mica",
     ],
-    price: PRICE,
+    price: 6.99,
     status: "for-sale",
     quantity: 10,
     image_url: "/products/rose-11-1.jpg",
@@ -356,7 +357,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Jujube red mica",
       "Lilac scent",
     ],
-    price: PRICE,
+    price: 5.99,
     status: "curing",
     quantity: 9,
     image_url: "/products/lilac-32-1.jpg",
@@ -377,7 +378,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Pink mica",
       "Blue mica",
     ],
-    price: PRICE,
+    price: 5.99,
     status: "curing",
     quantity: 6,
     image_url: "/products/apricot-melon-28-1.jpg",
@@ -402,11 +403,144 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
       "Purple mica",
       "Lilac scent",
     ],
-    price: PRICE,
+    price: 5.99,
     status: "out-of-stock",
     quantity: 0,
     image_url: "/products/lilac-24-1.jpg",
     gallery: ["/products/lilac-24-2.jpg"],
+    tone: "lavender",
+  },
+
+  // the unscented bars, from the second stock list. each one was weighed
+  {
+    id: "48",
+    number: "48",
+    slug: "unscented-48",
+    name: "Unscented",
+    description:
+      "White with ribbons of purple and lemon yellow, and no added scent.",
+    ingredients: [...BASE, "Purple rose mica", "Lemon yellow mica", "Titanium dioxide"],
+    price: 5.99,
+    status: "for-sale",
+    quantity: 8,
+    weight: 118,
+    image_url: "/products/unscented-48-1.jpg",
+    gallery: ["/products/unscented-48-2.jpg"],
+    tone: "oat",
+  },
+  {
+    id: "29",
+    number: "29",
+    slug: "unscented-29",
+    name: "Unscented",
+    description: "White with swirls of pink and teal, and no added scent.",
+    ingredients: [...BASE, "Red mica", "Blue mica", "Fruit green mica"],
+    price: 5.99,
+    status: "for-sale",
+    quantity: 11,
+    weight: 94,
+    image_url: "/products/unscented-29-1.jpg",
+    gallery: ["/products/unscented-29-2.jpg"],
+    tone: "sea",
+  },
+  {
+    id: "22K",
+    number: "22K",
+    slug: "unscented-22k",
+    name: "Unscented",
+    description:
+      "Three soft blocks of yellow, mint and lilac, with no added scent.",
+    ingredients: [...BASE, "Purple mica", "Yellow mica", "Green mica"],
+    price: 6.99,
+    status: "for-sale",
+    quantity: 5,
+    weight: 131,
+    image_url: "/products/unscented-22k-1.jpg",
+    gallery: ["/products/unscented-22k-2.jpg"],
+    tone: "sage",
+  },
+  {
+    id: "25",
+    number: "25",
+    slug: "unscented-25",
+    name: "Unscented",
+    description: "A plain white bar with a deep blue heart, and no added scent.",
+    ingredients: [
+      "Olive oil",
+      "Coconut oil",
+      "Shea butter",
+      "Castor oil",
+      "Vitamin E",
+      "Beeswax",
+      "Lye (sodium hydroxide)",
+      "Water",
+      "Blue mica",
+    ],
+    price: 5.99,
+    status: "for-sale",
+    quantity: 5,
+    weight: 96,
+    image_url: "/products/unscented-25-1.jpg",
+    gallery: ["/products/unscented-25-2.jpg"],
+    tone: "chamomile",
+  },
+  {
+    id: "22K-curing",
+    number: "22K",
+    // a second batch of 22K, still on the rack
+    slug: "unscented-22k-curing",
+    name: "Unscented",
+    description:
+      "Three soft blocks of yellow, mint and lilac, with no added scent.",
+    ingredients: [...BASE, "Purple mica", "Yellow mica", "Green mica"],
+    price: 5.99,
+    status: "curing",
+    quantity: 10,
+    weight: 102,
+    image_url: "/products/unscented-22k-curing-1.jpg",
+    gallery: ["/products/unscented-22k-curing-2.jpg"],
+    tone: "sage",
+  },
+  {
+    id: "22P",
+    number: "22P",
+    slug: "unscented-22p",
+    name: "Unscented",
+    description: "Soft pink with a mint green heart, and no added scent.",
+    ingredients: [
+      "Olive oil",
+      "Shea butter",
+      "Castor oil",
+      "Coconut oil",
+      "Vitamin E",
+      "Beeswax",
+      "Lye (sodium hydroxide)",
+      "Water",
+      "Pink mica",
+      "Green mica",
+    ],
+    price: 5.99,
+    status: "curing",
+    quantity: 9,
+    weight: 106,
+    image_url: "/products/unscented-22p-1.jpg",
+    gallery: ["/products/unscented-22p-2.jpg"],
+    tone: "rose",
+  },
+  {
+    id: "30",
+    number: "30",
+    slug: "unscented-30",
+    name: "Unscented",
+    description:
+      "A round bar in pastel rings of lilac, yellow and mint, with no added scent.",
+    ingredients: [...BASE, "Fruit green mica", "Purple mica", "Lemon yellow mica"],
+    price: 5.99,
+    status: "out-of-stock",
+    quantity: 0,
+    weight: 88,
+    image_url: "/products/unscented-30-1.jpg",
+    gallery: ["/products/unscented-30-2.jpg"],
     tone: "lavender",
   },
 ];

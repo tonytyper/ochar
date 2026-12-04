@@ -8,7 +8,7 @@ import { Chevron } from "./icons";
 export interface Slide {
   src: string;
   name: string;
-  number: number;
+  number: string;
   slug: string;
 }
 
