@@ -47,6 +47,18 @@ export default function ContactPage() {
               <p>{site.location}</p>
             </Detail>
           )}
+          {site.facebook && (
+            <Detail title="Facebook">
+              <a
+                href={site.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link text-ink"
+              >
+                Find {site.legalName} on Facebook
+              </a>
+            </Detail>
+          )}
           {site.instagram && (
             <Detail title="Instagram">
               <a

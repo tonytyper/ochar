@@ -169,10 +169,10 @@ export default async function Home() {
           <div className="lg:col-span-6 lg:col-start-7">
             <h2 className="text-section">Named for the simplest word we know.</h2>
             <p className="mt-6 text-[1.2rem] leading-relaxed text-pomegranate-50/90">
-              We’re the Tonoyans. Ochar is what our family has always called
-              soap, and it seemed right to put it on the box. Every bar is
-              still made at home by one of us, from the first weigh-in to the
-              last fold of the label.
+              We’re the Tonoyans, from Las Vegas. We wanted a clean, simple
+              soap for ourselves, and it turned out too good not to share. Mom
+              and Dad make every batch together, and our family does the rest
+              too, from picking the colours to designing the labels.
             </p>
             <Link
               href="/about"

@@ -111,7 +111,7 @@ redeploy needed.
 
 - [ ] Real values for everything marked `PLACEHOLDER` in `lib/site.ts`
 - [ ] Real bars, prices, ingredients and photos in Supabase
-- [ ] The About page and home page story rewritten in your own words
+- [x] The About page and home page story rewritten in your own words
 - [ ] Shipping, privacy and terms pages read through, ideally by someone who
       knows the rules where you're registered
 - [ ] One full test order in Stripe test mode, including the webhook

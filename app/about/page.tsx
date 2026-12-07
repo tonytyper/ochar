@@ -21,7 +21,7 @@ const VALUES = [
   },
   {
     title: "Made by us",
-    text: "Nobody else makes our soap. Every batch is mixed, poured, cut and boxed by one of the family.",
+    text: "Mom and Dad make every batch together. The mixing, cutting, boxes and labels are all done by our family.",
   },
 ];
 
@@ -56,20 +56,24 @@ export default function AboutPage() {
       <section className="wrap grid gap-16 pb-24 lg:grid-cols-12 lg:gap-8 lg:pb-32">
         <div className="space-y-6 text-[1.25rem] leading-relaxed text-ink-soft lg:col-span-7">
           <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-display first-letter:text-[4.6em] first-letter:leading-[0.78] first-letter:text-primary">
-            Ochar started at our kitchen table. We wanted soap with a short
-            list of ingredients we could actually pronounce, and the easiest
-            way to get it was to make it ourselves.
+            We wanted a clean, simple soap for ourselves, without the long list
+            of additives in the bars at the store. So we found a recipe with
+            just four ingredients and made a batch at home in Las Vegas.
           </p>
           <p>
-            The name came easily. Ochar is the Armenian word for soap, the word
-            we grew up with. It’s short and honest, and it says exactly what’s
-            in the box.
+            We liked it far more than anything we’d been buying, and it turned
+            out too good not to share. The recipe has grown a little since
+            then, with more oils, colours and scents, and everything in a bar
+            is still written on its label.
           </p>
           <p>
-            We still make every bar ourselves, in batches small enough to mix
-            by hand. Each one cures for {inWords(site.cureWeeks)} weeks before
-            it’s ready, and every batch is checked by one of us before it
-            reaches the shop.
+            Mom and Dad make the soap together, and each batch takes days of
+            work before it even starts to cure. We do all of it ourselves. We
+            mix the oils and lye, pick the colours, cut the bars, put the boxes
+            together and design the labels that go on them.
+          </p>
+          <p>
+            The name is the easy part. Ochar is the Armenian word for soap.
           </p>
         </div>
 
@@ -104,8 +108,7 @@ export default function AboutPage() {
 
       <section className="wrap py-24 lg:py-32">
         <div className="max-w-2xl">
-          <p className="eyebrow">The making</p>
-          <h2 className="mt-3 text-section">How a bar comes to be.</h2>
+          <h2 className="text-section">How a bar comes to be.</h2>
           <p className="mt-5 text-ink-soft">
             Cold process soap can’t be rushed. Here’s what happens between the
             first weigh-in and the day a bar goes on sale.

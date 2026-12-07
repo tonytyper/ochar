@@ -2,16 +2,16 @@
 // PLACEHOLDER is made up and needs a real answer before launch
 export const site = {
   name: "ochar",
-  // PLACEHOLDER: the name on your business registration / stripe account
-  legalName: "Ochar Soap Co.",
+  legalName: "Ochar Soap",
   family: "the Tonoyans",
   motto: "Our goal is quality",
   description:
     "Homemade, all-natural soap from the Tonoyan family. Olive oil, shea butter and a six-week cure, cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
-  // PLACEHOLDER: city and state, shown in the footer and on the contact page
-  location: "",
-  // PLACEHOLDER: full instagram url, or leave empty to hide the link
+  // shown in the footer, on the contact page and in the terms
+  location: "Las Vegas, Nevada",
+  // full urls. leave one empty to hide its link
+  facebook: "https://www.facebook.com/profile.php?id=61593950889184",
   instagram: "",
   // bars vary. this is about the average
   barWeight: "120 g",

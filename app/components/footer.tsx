@@ -49,13 +49,23 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {site.legalName}
             {site.location ? ` · Made by hand in ${site.location}` : ""}
           </p>
-          <p className="flex gap-6">
+          <p className="flex flex-wrap gap-x-6 gap-y-2">
             <a
               href={`mailto:${site.email}`}
               className="transition-colors hover:text-on-night"
             >
               {site.email}
             </a>
+            {site.facebook && (
+              <a
+                href={site.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-on-night"
+              >
+                Facebook
+              </a>
+            )}
             {site.instagram && (
               <a
                 href={site.instagram}
