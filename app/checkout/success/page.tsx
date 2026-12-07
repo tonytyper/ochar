@@ -34,6 +34,12 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
   const firstName = session?.customer_details?.name?.split(" ")[0];
   const email = session?.customer_details?.email;
   const items = session?.line_items?.data ?? [];
+  const details = session?.total_details;
+  const extras = [
+    { label: "Discount", amount: -(details?.amount_discount ?? 0) },
+    { label: "Shipping", amount: details?.amount_shipping ?? 0 },
+    { label: "Sales tax", amount: details?.amount_tax ?? 0 },
+  ].filter(({ amount }) => amount !== 0);
 
   return (
     <section className="wrap flex max-w-3xl flex-col items-center py-20 text-center lg:py-28">
@@ -63,7 +69,16 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
                       {item.quantity} &times; {item.description}
                     </span>
                     <span className="tabular-nums lining-nums">
-                      {formatPrice(item.amount_total / 100)}
+                      {formatPrice(item.amount_subtotal / 100)}
+                    </span>
+                  </li>
+                ))}
+                {extras.map(({ label, amount }) => (
+                  <li key={label} className="flex justify-between gap-4 text-ink-soft">
+                    <span>{label}</span>
+                    <span className="tabular-nums lining-nums">
+                      {amount < 0 && <>&minus;</>}
+                      {formatPrice(Math.abs(amount) / 100)}
                     </span>
                   </li>
                 ))}

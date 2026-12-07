@@ -70,7 +70,7 @@ async function saveOrder(stripe: Stripe, session: Stripe.Checkout.Session) {
       slug: (item.price?.product as Stripe.Product | undefined)?.metadata?.slug ?? null,
       name: item.description,
       quantity: item.quantity,
-      amount: item.amount_total,
+      amount: item.amount_total - item.amount_tax,
     })),
     p_amount: session.amount_total,
     p_currency: session.currency,

@@ -196,6 +196,9 @@ export default function CartDrawer({
                   <dd>{formatPrice(totals.total)}</dd>
                 </div>
               </dl>
+              <p className="mt-1 text-[0.9rem] text-muted">
+                Any sales tax is added at checkout.
+              </p>
 
               {checkoutEnabled && totals.blocked.length === 0 ? (
                 <button

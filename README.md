@@ -84,8 +84,10 @@ check the table now and then.
    `stripe listen --forward-to localhost:3000/api/stripe/webhook`.)
 5. **Settings → Customer emails**: turn on receipts for successful payments.
    The thank-you page tells customers a receipt is coming.
-6. **Sales tax**: set up Stripe Tax, then uncomment `automatic_tax` in
-   `app/api/checkout/route.ts`.
+6. **Sales tax**: once you have a sales tax permit, set up Stripe Tax (head
+   office address, then a registration for each state you're registered in).
+   Then set `STRIPE_TAX=on` and redeploy. Stripe works out the rate from the
+   shipping address. It doesn't file returns for you.
 7. **Going live**: activate the account, then swap in the `sk_live_...` key
    and make a live-mode webhook with its own signing secret.
 

@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type Stripe from "stripe";
 import { getProducts } from "@/lib/products";
 import { MAX_QUANTITY, shippingCost, site } from "@/lib/site";
-import { getStripe } from "@/lib/stripe";
+import { getStripe, TAX_CODES, taxEnabled } from "@/lib/stripe";
 
 type AllowedCountry =
   Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry;
@@ -107,8 +107,11 @@ export async function POST(request: NextRequest) {
       price_data: {
         currency: site.currency,
         unit_amount: unitAmount,
+        // tax goes on top of the price
+        tax_behavior: "exclusive",
         product_data: {
           name: product.name,
+          tax_code: TAX_CODES.soap,
           description: product.summary || undefined,
           images: imageUrl(product.image),
           metadata: { slug: product.slug },
@@ -146,6 +149,8 @@ export async function POST(request: NextRequest) {
           shipping_rate_data: {
             type: "fixed_amount",
             display_name: "USPS Ground Advantage",
+            tax_behavior: "exclusive",
+            tax_code: TAX_CODES.shipping,
             fixed_amount: {
               amount: shippingAmount,
               currency: site.currency,
@@ -159,8 +164,7 @@ export async function POST(request: NextRequest) {
       ],
       // applies to the soap only, not shipping
       discounts: coupon ? [{ coupon }] : undefined,
-      // turn on once stripe tax is set up in the dashboard
-      // automatic_tax: { enabled: true },
+      automatic_tax: { enabled: taxEnabled() },
     });
 
     return NextResponse.json({ url: session.url });
