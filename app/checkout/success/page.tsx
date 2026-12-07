@@ -45,8 +45,7 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
     <section className="wrap flex max-w-3xl flex-col items-center py-20 text-center lg:py-28">
       {complete && <ClearCart />}
       <Sprig className="h-28 w-12 text-primary" />
-      <p className="eyebrow mt-8">{complete ? "Order received" : "Checkout"}</p>
-      <h1 className="mt-4 text-title">
+      <h1 className="mt-8 text-title">
         {complete
           ? `Thank you${firstName ? `, ${firstName}` : ""}.`
           : "Thank you for stopping by."}
