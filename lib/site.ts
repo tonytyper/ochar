@@ -138,6 +138,10 @@ export function formatPrice(price: number) {
   return "$" + price.toFixed(price % 1 === 0 ? 0 : 2);
 }
 
+// true while we only ship within the united states
+export const usOnly =
+  site.shipping.countries.length === 1 && site.shipping.countries[0] === "US";
+
 // shipping for an order of this many bars, in dollars
 export function shippingCost(bars: number) {
   const { rates } = site.shipping;

@@ -12,7 +12,7 @@ import {
   getProducts,
   type Product,
 } from "@/lib/products";
-import { discountLine, formatPrice, shippingSentence, site, siteUrl } from "@/lib/site";
+import { discountLine, formatPrice, shippingSentence, site, siteUrl, usOnly } from "@/lib/site";
 
 export const revalidate = 300;
 
@@ -148,8 +148,11 @@ export default async function ProductPage({ params }: Props) {
             <ul className="mt-6 space-y-2.5 text-[1rem] text-ink-soft">
               <li className="flex items-center gap-3">
                 <Parcel className="size-5 shrink-0 text-accent" />
-                Sent within {shipping.processingDays} by USPS, from{" "}
-                {formatPrice(shipping.rates[0].price)}
+                <span>
+                  Sent within {shipping.processingDays} by USPS, from{" "}
+                  {formatPrice(shipping.rates[0].price)}
+                  {usOnly && ". US addresses only"}
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Tag className="size-5 shrink-0 text-accent" />

@@ -12,7 +12,7 @@ import {
   useDrawerOpen,
 } from "@/lib/cart";
 import type { Product } from "@/lib/products";
-import { formatPrice, inWords, MAX_QUANTITY, site } from "@/lib/site";
+import { formatPrice, inWords, MAX_QUANTITY, site, usOnly } from "@/lib/site";
 import DiscountProgress from "./discountprogress";
 import { Close } from "./icons";
 import ProductImage from "./productart";
@@ -197,7 +197,8 @@ export default function CartDrawer({
                 </div>
               </dl>
               <p className="mt-1 text-[0.9rem] text-muted">
-                Any sales tax is added at checkout.
+                {usOnly && "We ship within the US only. "}Any sales tax is added
+                at checkout.
               </p>
 
               {checkoutEnabled && totals.blocked.length === 0 ? (

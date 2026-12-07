@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { cart, cartTotals, startCheckout, tooMany, useCart } from "@/lib/cart";
 import type { Product } from "@/lib/products";
-import { formatPrice, inWords, MAX_QUANTITY, site } from "@/lib/site";
+import { formatPrice, inWords, MAX_QUANTITY, site, usOnly } from "@/lib/site";
 import DiscountProgress from "./discountprogress";
 import { Sprig } from "./ornament";
 import ProductImage from "./productart";
@@ -183,6 +183,11 @@ export default function CartView({ products, checkoutEnabled, email }: Props) {
               <dd>{formatPrice(total)}</dd>
             </div>
           </dl>
+          {usOnly && (
+            <p className="mt-3 text-[0.95rem] text-ink-soft">
+              We ship within the US only.
+            </p>
+          )}
 
           {checkoutEnabled ? (
             <>

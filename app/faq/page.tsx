@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Disclosure from "@/app/components/disclosure";
 import PageHeader from "@/app/components/pageheader";
-import { formatPrice, inWords, shippingRates, site } from "@/lib/site";
+import { formatPrice, inWords, shippingRates, site, usOnly } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 };
 
 const { shipping } = site;
-const usOnly = shipping.countries.length === 1 && shipping.countries[0] === "US";
 
 const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] }[] = [
   {

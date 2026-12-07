@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/app/components/pageheader";
-import { formatPrice, shippingRates, site } from "@/lib/site";
+import { formatPrice, shippingRates, site, usOnly } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Shipping and returns",
@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 
 export default function ShippingReturnsPage() {
   const { shipping, email } = site;
-  const usOnly = shipping.countries.length === 1 && shipping.countries[0] === "US";
 
   return (
     <>
