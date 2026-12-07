@@ -55,7 +55,10 @@ export default function PrivacyPage() {
             <li>Stripe, which takes payments.</li>
             <li>Supabase, which stores our order records and messages.</li>
             <li>Vercel, which hosts this website and keeps standard server logs.</li>
-            <li>The postal carrier, which needs your name and address to deliver your order.</li>
+            <li>
+              Our shipping label service and the postal carrier, which need your name and address to
+              deliver your order, and your email address to send you tracking.
+            </li>
           </ul>
 
           <h2>How long we keep it</h2>
