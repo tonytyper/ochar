@@ -44,7 +44,7 @@ const armenian = Noto_Serif_Armenian({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "ochar · homemade, all-natural soap",
+    default: "ochar · homemade soap with all-natural oils",
     template: "%s · ochar",
   },
   description: site.description,

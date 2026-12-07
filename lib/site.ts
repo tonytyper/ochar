@@ -5,8 +5,11 @@ export const site = {
   legalName: "Ochar Soap",
   family: "the Tonoyans",
   motto: "Our goal is quality",
+  // the banner at the very top, and the note beside each price. empty it once
+  // the opening is over
+  opening: "Grand opening",
   description:
-    "Homemade, all-natural soap from the Tonoyan family. Olive oil, shea butter and a six-week cure, cut and boxed by hand.",
+    "Homemade soap from the Tonoyan family, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
   // shown in the footer, on the contact page and in the terms
   location: "Las Vegas, Nevada",

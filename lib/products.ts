@@ -18,6 +18,8 @@ export interface Product {
   // grams, when the bar has been weighed
   weight: number | null;
   name: string;
+  // the name with the number, "Rose #34". two bars can share a name
+  title: string;
   summary: string;
   ingredients: string[];
   price: number;
@@ -108,6 +110,7 @@ function fromRow(row: ProductRow, index: number): Product {
     number,
     weight: row.weight ?? null,
     name: row.name,
+    title: `${row.name} #${number}`,
     summary: row.description || "",
     ingredients: toList(row.ingredients),
     price: Number(row.price || 0),
@@ -198,12 +201,12 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
     slug: "rose-34",
     name: "Rose",
     description:
-      "Pink and deep blue swirls through a white bar, with a Rose and Hiqili scent.",
+      "Pink and deep blue swirls through a white bar, with a rose scent.",
     ingredients: [
       ...BASE,
       "Red-blue mica",
       "Universal blue mica",
-      "Rose and Hiqili scent",
+      "Rose scent",
     ],
     price: 6.99,
     status: "for-sale",
@@ -328,10 +331,10 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
     slug: "rose-11",
     name: "Rose",
     description:
-      "Slate blue with ribbons of pink and purple, scented with Hiqili rose.",
+      "Slate blue with ribbons of pink and purple, scented with rose.",
     ingredients: [
       ...BASE,
-      "Hiqili Rose scent",
+      "Rose scent",
       "Universal blue mica",
       "Purple rose mica",
       "Red-blue mica",

@@ -39,7 +39,8 @@ export default function TermsPage() {
 
           <h2>Prices and payment</h2>
           <p>
-            Prices are in US dollars. Shipping is shown before you pay, and any sales tax that
+            Prices are in US dollars and can change. You pay the price shown when you place your
+            order. Shipping is shown before you pay, and any sales tax that
             applies is worked out at checkout. Payments are processed securely by Stripe.
           </p>
           <p>

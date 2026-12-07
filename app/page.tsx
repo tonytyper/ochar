@@ -12,7 +12,7 @@ export const revalidate = 300;
 const STEPS = [
   {
     title: "Weigh",
-    text: "Olive, coconut and shea, measured to the gram. The recipe decides how hard the bar is and how it lathers.",
+    text: "Olive, coconut and castor oil and shea butter, measured to the gram. The recipe decides how hard the bar is and how it lathers.",
   },
   {
     title: "Pour",
@@ -29,11 +29,13 @@ const STEPS = [
 ];
 
 const GOES_IN = [
-  "Olive and coconut oil",
-  "Shea butter and castor oil",
+  "Olive oil",
+  "Coconut oil",
+  "Castor oil",
+  "Shea butter",
   "Vitamin E",
   "Skin-safe micas for colour",
-  "A scent, named on every label",
+  "A scent, unless the bar is unscented",
 ];
 
 const STAYS_OUT = ["Palm oil", "Sulfates and detergents", "Parabens"];
@@ -143,7 +145,7 @@ export default async function Home() {
                     className="transition-transform duration-[900ms] ease-gentle group-hover:scale-[1.04]"
                   />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/70 to-transparent px-3 pb-2.5 pt-8 font-display text-[1.05rem] text-on-night sm:text-[1.25rem]">
-                    {product.name}
+                    {product.title}
                   </span>
                 </Link>
               ))}

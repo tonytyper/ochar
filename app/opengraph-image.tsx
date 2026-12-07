@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // the picture shown when a link to the site is shared
-export const alt = "ochar, homemade all-natural soap";
+export const alt = "ochar, homemade soap with all-natural oils";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -66,7 +66,7 @@ export default async function Image() {
               <div style={{ width: 70, height: 1.5, background: "#d08b4f" }} />
             </div>
             <div style={{ marginTop: 22, fontSize: 44, color: "#2b1f1b" }}>
-              Homemade, all-natural soap
+              Homemade soap with all-natural oils
             </div>
             <div style={{ marginTop: 12, fontSize: 28, color: "#6f5d53" }}>
               From the Tonoyans to you

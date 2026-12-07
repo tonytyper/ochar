@@ -22,7 +22,7 @@ export default function ProductImage({
   sizes,
   preload = false,
   className = "",
-  alt = `${product.name} soap`,
+  alt = `${product.title} soap`,
 }: ProductImageProps) {
   if (src) {
     return (
@@ -44,7 +44,7 @@ export default function ProductImage({
       className={className}
       title={product.name}
       line={`No. ${product.number}`}
-      label={`${product.name} soap`}
+      label={`${product.title} soap`}
     />
   );
 }

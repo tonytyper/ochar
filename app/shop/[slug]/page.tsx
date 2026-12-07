@@ -6,13 +6,24 @@ import Disclosure from "@/app/components/disclosure";
 import { Parcel, Return, Tag } from "@/app/components/icons";
 import ProductGallery from "@/app/components/productgallery";
 import ProductCard, { GRID } from "@/app/components/productcard";
+import Reviews from "@/app/components/reviews";
+import Stars from "@/app/components/stars";
 import {
   getOtherProducts,
   getProduct,
   getProducts,
   type Product,
 } from "@/lib/products";
-import { discountLine, formatPrice, shippingSentence, site, siteUrl, usOnly } from "@/lib/site";
+import { averageRating, getReviews } from "@/lib/reviews";
+import {
+  discountLine,
+  formatPrice,
+  shippingSentence,
+  site,
+  siteUrl,
+  usOnly,
+} from "@/lib/site";
+import { canSave } from "@/lib/supabase";
 
 export const revalidate = 300;
 
@@ -39,10 +50,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return {};
 
   return {
-    title: product.name,
+    title: product.title,
     description: product.summary,
     openGraph: {
-      title: `${product.name} · ochar`,
+      title: `${product.title} · ochar`,
       description: product.summary,
       images: product.image ? [product.image] : undefined,
     },
@@ -57,7 +68,10 @@ export default async function ProductPage({ params }: Props) {
     notFound();
   }
 
-  const others = await getOtherProducts(slug, 4);
+  const [others, reviews] = await Promise.all([
+    getOtherProducts(slug, 4),
+    getReviews(slug),
+  ]);
   const photos = [product.image, ...product.gallery].filter(
     (src): src is string => Boolean(src),
   );
@@ -68,10 +82,17 @@ export default async function ProductPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
+    name: product.title,
     description: product.summary,
     image: photos.length ? photos : undefined,
     brand: { "@type": "Brand", name: "ochar" },
+    aggregateRating: reviews?.length
+      ? {
+          "@type": "AggregateRating",
+          ratingValue: averageRating(reviews).toFixed(1),
+          reviewCount: reviews.length,
+        }
+      : undefined,
     offers: {
       "@type": "Offer",
       price: product.price.toFixed(2),
@@ -101,7 +122,7 @@ export default async function ProductPage({ params }: Props) {
           </li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-ink-soft">
-            {product.name}
+            {product.title}
           </li>
         </ol>
       </nav>
@@ -115,16 +136,28 @@ export default async function ProductPage({ params }: Props) {
 
         <div className="lg:col-span-5">
           <div className={stickyPhotos ? "" : "lg:sticky lg:top-32"}>
-            <h1 className="text-title">{product.name}</h1>
+            <h1 className="text-title">{product.title}</h1>
+            {reviews && reviews.length > 0 && (
+              <a
+                href="#reviews"
+                className="mt-3 inline-flex items-center gap-2 text-[0.98rem] text-ink-soft hover:text-primary"
+              >
+                <Stars rating={averageRating(reviews)} />
+                {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+              </a>
+            )}
             <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
               <span className="text-[1.6rem] text-ink">
                 {formatPrice(product.price)}
               </span>
               <span className="text-muted">
-                · No. {product.number} ·{" "}
+                ·{" "}
                 {product.weight ? `${product.weight} g` : `about ${site.barWeight}`}
               </span>
             </p>
+            {site.opening && product.in_stock && (
+              <p className="mt-2 text-[1.05rem] text-leaf">{site.opening} price</p>
+            )}
             <p
               className={`mt-2 text-[0.98rem] ${product.in_stock ? "text-leaf" : "text-primary"}`}
             >
@@ -223,6 +256,15 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {reviews && (
+        <Reviews
+          slug={product.slug}
+          title={product.title}
+          reviews={reviews}
+          canWrite={canSave()}
+        />
+      )}
 
       {others.length > 0 && (
         <section className="border-t border-line">

@@ -92,13 +92,13 @@ export async function POST(request: NextRequest) {
     if (!product.in_stock) {
       return fail(
         product.status === "curing"
-          ? `${product.name} is still curing. Remove it to check out.`
-          : `${product.name} has sold out. Remove it to check out.`,
+          ? `${product.title} is still curing. Remove it to check out.`
+          : `${product.title} has sold out. Remove it to check out.`,
         409,
       );
     }
     if (product.quantity !== null && quantity > product.quantity) {
-      return fail(`Only ${product.quantity} ${product.name} left.`, 409);
+      return fail(`Only ${product.quantity} ${product.title} left.`, 409);
     }
 
     const unitAmount = Math.round(product.price * 100);
@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
         // tax goes on top of the price
         tax_behavior: "exclusive",
         product_data: {
-          name: product.name,
+          name: product.title,
           tax_code: TAX_CODES.soap,
           description: product.summary || undefined,
           images: imageUrl(product.image),

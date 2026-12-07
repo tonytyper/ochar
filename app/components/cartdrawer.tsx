@@ -128,14 +128,14 @@ export default function CartDrawer({
                         onClick={drawer.close}
                         className="font-display text-[1.3rem] leading-tight transition-colors hover:text-primary"
                       >
-                        {product.name}
+                        {product.title}
                       </Link>
                       <span className="tabular-nums lining-nums">
                         {formatPrice(product.price * quantity)}
                       </span>
                     </div>
                     <p className="text-[0.9rem] text-muted">
-                      No. {product.number} · {formatPrice(product.price)} each
+                      {formatPrice(product.price)} each
                     </p>
                     {!product.in_stock ? (
                       <p className="mt-1 text-[0.9rem] text-primary">
@@ -160,7 +160,7 @@ export default function CartDrawer({
                           )
                         }
                         max={product.quantity ?? MAX_QUANTITY}
-                        label={`Quantity of ${product.name}`}
+                        label={`Quantity of ${product.title}`}
                       />
                       <button
                         type="button"

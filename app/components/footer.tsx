@@ -11,7 +11,7 @@ export default function Footer() {
             ochar
           </Link>
           <p className="mt-5 max-w-sm text-on-night-muted">
-            Homemade, all-natural soap. Poured in small batches, cured for{" "}
+            Homemade soap with all-natural oils. Poured in small batches, cured for{" "}
             {inWords(site.cureWeeks)} weeks and cut by hand.
           </p>
           <Rule className="mt-8 w-28 text-apricot-300/70" />

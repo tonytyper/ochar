@@ -76,9 +76,15 @@ export default function Navbar() {
     <>
       <Link
         href="/shop"
-        className="block bg-primary px-4 py-2 text-center text-[0.74rem] uppercase tracking-[0.18em] text-parchment-50 transition-colors hover:bg-primary-hover"
+        className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0.5 bg-primary px-4 py-2 text-center text-[0.74rem] uppercase tracking-[0.18em] text-parchment-50 transition-colors hover:bg-primary-hover"
       >
-        {discountLine()}, any mix
+        {site.opening && (
+          <>
+            <span className="font-semibold text-apricot-200">{site.opening}</span>
+            <span aria-hidden="true" className="hidden size-1.5 rotate-45 bg-accent sm:block" />
+          </>
+        )}
+        <span>{discountLine()}, any mix</span>
       </Link>
 
       <header className="paper sticky top-0 z-40 border-b border-line">

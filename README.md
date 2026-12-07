@@ -1,6 +1,6 @@
 # ochar
 
-The shop for ochar, homemade all-natural soap from the Tonoyan family.
+The shop for ochar, homemade soap with all-natural oils from the Tonoyan family.
 
 Next.js 16 and Tailwind v4. Products, photos, orders and contact messages live
 in Supabase, payments go through Stripe Checkout, and the site is hosted on
@@ -61,6 +61,13 @@ step 3 and take payments later.
 JPGs at least 2000px wide, with the bar roughly centred. If your camera shoots
 3:2, change `--aspect-photo` in `app/globals.css` to `3 / 2`. For a photo at
 the top of the home page, set `heroImage` in `lib/site.ts`.
+
+**Reviews** from each bar's page land in the `reviews` table, hidden. Tick
+`approved` to show one. Publish honest reviews whether they're good or bad, and
+only leave out spam and abuse.
+
+**Grand opening:** the banner and the "Grand opening price" notes come from
+`opening` in `lib/site.ts`. Empty it when the opening is over.
 
 **Contact messages** land in the `messages` table. Supabase doesn't email you
 when one arrives. To get an email, add a Database Webhook on that table, or

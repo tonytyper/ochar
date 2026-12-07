@@ -34,6 +34,11 @@ export default function PrivacyPage() {
               <strong>When you write to us:</strong> your name, email address and message.
             </li>
             <li>
+              <strong>When you leave a review:</strong> the name, rating and review you send, which
+              are shown on this website. If you add your email address, we only use it to check for
+              your order. We don’t keep it with the review.
+            </li>
+            <li>
               <strong>Your cart:</strong> kept in your own browser, so it’s still there when you
               come back. It doesn’t leave your device until you check out.
             </li>

@@ -36,7 +36,7 @@ export default function ProductGallery({
               src={src}
               sizes="(min-width: 1024px) 56vw, 100vw"
               preload={i === 0}
-              alt={i === 0 ? `${product.name} soap` : `The label on ${product.name}, with its ingredients`}
+              alt={i === 0 ? `${product.title} soap` : `The label on ${product.title}, with its ingredients`}
             />
           </div>
         ))}

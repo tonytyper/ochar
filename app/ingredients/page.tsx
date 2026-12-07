@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const GLOSSARY = [
   {
     group: "Oils and butters",
-    intro: "Where every bar starts. The mix of oils decides how hard a bar is, and how it lathers.",
+    intro: "Where every bar starts: all-natural olive, coconut and castor oil, and shea butter. The mix decides how hard a bar is, and how it lathers.",
     entries: [
       { name: "Olive oil", match: "olive", text: "The base of every bar. Gentle and conditioning, and the reason the lather feels creamy rather than squeaky." },
       { name: "Coconut oil", match: "coconut oil", text: "Gives the big, bubbly lather." },
@@ -50,7 +50,7 @@ const GLOSSARY = [
   },
   {
     group: "Scent",
-    intro: "Every scent is named on the label. Neem has none at all.",
+    intro: "Every scent is named on the label. Neem and our Unscented bars have none at all.",
     entries: [
       { name: "Fragrance", match: "scent", text: "A skin-safe fragrance oil, added at the end of the pour. The name on the box, like Ocean Breeze or Sweet Tobacco, is the scent." },
     ],
@@ -130,7 +130,7 @@ export default async function IngredientsPage() {
                       <span key={bar.slug}>
                         {i > 0 && (i === entry.bars.length - 1 ? " and " : ", ")}
                         <Link href={`/shop/${bar.slug}`} className="link text-ink-soft">
-                          {bar.name}
+                          {bar.title}
                         </Link>
                       </span>
                     ))}

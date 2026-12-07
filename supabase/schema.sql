@@ -159,6 +159,35 @@ alter table public.messages enable row level security;
 grant all on public.products, public.orders, public.messages to service_role;
 
 
+-- reviews ------------------------------------------------------------------
+-- from the form on each bar's page, saved with the secret key. a review only
+-- shows on the site once you tick approved
+
+create table if not exists public.reviews (
+  id           uuid primary key default gen_random_uuid(),
+  product_slug text not null,                  -- which bar, as in products.slug
+  name         text not null,
+  rating       smallint not null check (rating between 1 and 5),
+  body         text not null,
+  verified     boolean not null default false, -- their email matched an order for this bar
+  approved     boolean not null default false,
+  created_at   timestamptz not null default now()
+);
+
+create index if not exists reviews_product_slug_idx on public.reviews (product_slug);
+
+alter table public.reviews enable row level security;
+
+drop policy if exists "anyone can read approved reviews" on public.reviews;
+create policy "anyone can read approved reviews"
+  on public.reviews for select
+  to anon, authenticated
+  using (approved);
+
+grant select on public.reviews to anon, authenticated;
+grant all on public.reviews to service_role;
+
+
 -- product photos -----------------------------------------------------------
 -- a public bucket: anyone can view a photo, only you can upload (from the
 -- dashboard, under storage)

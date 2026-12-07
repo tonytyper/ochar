@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/lib/products";
-import { formatPrice } from "@/lib/site";
+import { formatPrice, site } from "@/lib/site";
 import ProductImage from "./productart";
 import QuickAdd from "./quickadd";
 
@@ -49,13 +49,15 @@ export default function ProductCard({
 
         <div className="mt-3.5 flex items-baseline justify-between gap-3">
           <h3 className="text-[1.3rem] leading-tight text-ink transition-colors group-hover:text-primary sm:text-[1.55rem]">
-            {product.name}
+            {product.title}
           </h3>
           <span className="shrink-0 tabular-nums lining-nums text-ink-soft sm:text-lg">
             {formatPrice(product.price)}
           </span>
         </div>
-        <p className="text-[0.9rem] text-muted">No. {product.number}</p>
+        {site.opening && product.in_stock && (
+          <p className="mt-1 text-[0.9rem] leading-snug text-leaf">{site.opening} price</p>
+        )}
         <p className="mt-1.5 hidden max-w-[34ch] text-[1rem] leading-snug text-ink-soft sm:block">
           {product.summary}
         </p>
@@ -63,7 +65,7 @@ export default function ProductCard({
 
       {product.in_stock && (
         <div className="mt-auto pt-4">
-          <QuickAdd slug={product.slug} name={product.name} left={product.quantity} />
+          <QuickAdd slug={product.slug} name={product.title} left={product.quantity} />
         </div>
       )}
     </div>

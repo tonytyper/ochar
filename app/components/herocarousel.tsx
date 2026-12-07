@@ -7,8 +7,7 @@ import { Chevron } from "./icons";
 
 export interface Slide {
   src: string;
-  name: string;
-  number: string;
+  title: string;
   slug: string;
 }
 
@@ -64,7 +63,7 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
           <Image
             key={item.src}
             src={item.src}
-            alt={i === index ? `${item.name} soap, No. ${item.number}` : ""}
+            alt={i === index ? `${item.title} soap` : ""}
             aria-hidden={i !== index}
             fill
             preload={i === 0}
@@ -80,8 +79,7 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
           href={`/shop/${slide.slug}`}
           className="absolute bottom-4 left-4 flex items-baseline gap-2 bg-surface/92 px-3.5 py-2 text-ink shadow-[0_8px_20px_-12px_rgb(43_31_27/0.5)] transition-colors hover:text-primary"
         >
-          <span className="font-display text-[1.2rem] leading-none">{slide.name}</span>
-          <span className="text-[0.8rem] text-muted">No. {slide.number}</span>
+          <span className="font-display text-[1.2rem] leading-none">{slide.title}</span>
           <Chevron className="size-4 self-center" />
         </Link>
 
@@ -109,7 +107,7 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
               key={item.src}
               type="button"
               onClick={() => setIndex(i)}
-              aria-label={`Show ${item.name}, No. ${item.number}`}
+              aria-label={`Show ${item.title}`}
               aria-current={i === index}
               className="group/dot grid h-6 place-items-center px-0.5"
             >
@@ -123,7 +121,7 @@ export default function HeroCarousel({ slides }: { slides: Slide[] }) {
         </div>
       )}
       <p aria-live="polite" className="sr-only">
-        {paused ? `${slide.name}, No. ${slide.number}` : ""}
+        {paused ? slide.title : ""}
       </p>
     </div>
   );

@@ -12,8 +12,7 @@ export default function HeroSection({ products }: { products: Product[] }) {
     .slice(0, 12)
     .map((product) => ({
       src: product.image as string,
-      name: product.name,
-      number: product.number,
+      title: product.title,
       slug: product.slug,
     }));
 
@@ -24,8 +23,8 @@ export default function HeroSection({ products }: { products: Product[] }) {
           Soap, made slowly and by hand.
         </h1>
         <p className="mt-7 max-w-120 text-[1.3rem] leading-relaxed text-ink-soft animate-rise [animation-delay:90ms]">
-          Olive oil, shea butter and a {inWords(site.cureWeeks)}-week cure. Every
-          bar is poured, cut and boxed by our family, about ten at a time.
+          Olive, coconut and castor oil, shea butter and a{" "}
+          {inWords(site.cureWeeks)}-week cure. Every bar is poured, cut and boxed by our family, about ten at a time.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-5 animate-rise [animation-delay:180ms]">
           <Link href="/shop" className="btn btn-primary">

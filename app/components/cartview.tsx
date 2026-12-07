@@ -75,7 +75,7 @@ export default function CartView({ products, checkoutEnabled, email }: Props) {
         items
           .map(
             ({ product, quantity }) =>
-              `${quantity} x ${product.name} (No. ${product.number})`,
+              `${quantity} x ${product.title}`,
           )
           .join("\n") +
         "\n\nMy shipping address:\n\n",
@@ -103,10 +103,7 @@ export default function CartView({ products, checkoutEnabled, email }: Props) {
                   href={`/shop/${product.slug}`}
                   className="font-display text-[1.5rem] leading-tight transition-colors hover:text-primary"
                 >
-                  {product.name}
-                  <span className="ml-2 align-middle font-serif text-[0.78rem] uppercase tracking-[0.16em] text-muted">
-                    No. {product.number}
-                  </span>
+                  {product.title}
                 </Link>
                 <span className="tabular-nums lining-nums">
                   {formatPrice(product.price * quantity)}
@@ -140,7 +137,7 @@ export default function CartView({ products, checkoutEnabled, email }: Props) {
                     )
                   }
                   max={product.quantity ?? MAX_QUANTITY}
-                  label={`Quantity of ${product.name}`}
+                  label={`Quantity of ${product.title}`}
                 />
                 <button
                   type="button"
