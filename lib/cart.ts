@@ -3,7 +3,7 @@ import type { Product } from "@/lib/products";
 import { discountFor, MAX_QUANTITY, shippingCost } from "@/lib/site";
 
 // the cart only remembers which bars and how many. names and prices are
-// looked up fresh from the catalogue, so a stale cart can't carry old prices
+// looked up fresh from the catalog, so a stale cart can't carry old prices
 export interface CartLine {
   slug: string;
   quantity: number;
@@ -132,10 +132,10 @@ export function tooMany(product: Product, quantity: number) {
   return product.quantity !== null && quantity > product.quantity;
 }
 
-// the cart priced from the catalogue: what the cart page and drawer show,
+// the cart priced from the catalog: what the cart page and drawer show,
 // worked out the same way the server does at checkout
 export function cartTotals(lines: CartLine[], products: Product[]) {
-  // bars that have left the catalogue since they were added are skipped
+  // bars that have left the catalog since they were added are skipped
   const items = lines.flatMap((line) => {
     const product = products.find((p) => p.slug === line.slug);
     return product ? [{ product, quantity: line.quantity }] : [];

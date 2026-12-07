@@ -8,44 +8,44 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Ingredients",
   description:
-    "Everything that goes into an ochar bar, and why. Oils, butters, colour and scent, all named on the label.",
+    "Everything that goes into an ochar bar, and why. Oils, butters, color and scent, all named on the label.",
 };
 
 // each entry shows only if some bar's ingredient list contains `match`. add an
-// entry here when a new ingredient joins the catalogue
+// entry here when a new ingredient joins the catalog
 const GLOSSARY = [
   {
-    group: "Oils and butters",
+    group: "Oils and Butters",
     intro: "Where every bar starts: all-natural olive, coconut and castor oil, and shea butter. The mix decides how hard a bar is, and how it lathers.",
     entries: [
-      { name: "Olive oil", match: "olive", text: "The base of every bar. Gentle and conditioning, and the reason the lather feels creamy rather than squeaky." },
-      { name: "Coconut oil", match: "coconut oil", text: "Gives the big, bubbly lather." },
-      { name: "Castor oil", match: "castor", text: "A small amount makes the lather denser and longer-lasting." },
-      { name: "Shea butter", match: "shea", text: "Adds hardness and a soft, moisturising feel." },
-      { name: "Neem seed oil", match: "neem", text: "Pressed from the seeds of the neem tree, with a strong, earthy character." },
+      { name: "Olive Oil", match: "olive", text: "The base of every bar. Gentle and conditioning, and the reason the lather feels creamy rather than squeaky." },
+      { name: "Coconut Oil", match: "coconut oil", text: "Gives the big, bubbly lather." },
+      { name: "Castor Oil", match: "castor", text: "A small amount makes the lather denser and longer-lasting." },
+      { name: "Shea Butter", match: "shea", text: "Adds hardness and a soft, moisturizing feel." },
+      { name: "Neem Seed Oil", match: "neem", text: "Pressed from the seeds of the neem tree, with a strong, earthy character." },
       { name: "Beeswax", match: "bees", text: "A little wax makes a harder bar that lasts longer." },
     ],
   },
   {
-    group: "What makes it soap",
+    group: "What Makes It Soap",
     intro: "The few things that turn oils into a bar, and keep it fresh.",
     entries: [
       { name: "Lye", match: "lye", text: "Sodium hydroxide. It reacts with the oils and becomes soap and glycerin, and none is left once the bar has cured." },
       { name: "Water", match: "water", text: "Carries the lye, then evaporates during the cure." },
       { name: "Vitamin E", match: "vitamin e", text: "An antioxidant that helps keep the oils fresh." },
-      { name: "Sodium lactate", match: "sodium lactate", text: "A salt made from lactic acid. It gives a harder bar that comes out of the mould cleanly." },
-      { name: "Aloe vera juice", match: "aloe", text: "Used in place of some of the water." },
+      { name: "Sodium Lactate", match: "sodium lactate", text: "A salt made from lactic acid. It gives a harder bar that comes out of the mold cleanly." },
+      { name: "Aloe Vera Juice", match: "aloe", text: "Used in place of some of the water." },
       { name: "Glycerin", match: "glycerin", text: "Draws moisture to the skin." },
       { name: "Sugar", match: "sugar", text: "A pinch boosts the lather." },
     ],
   },
   {
-    group: "Colour",
+    group: "Color",
     intro: "All the swirls, stripes and hearts are poured by hand.",
     entries: [
-      { name: "Mica", match: "mica", text: "Fine mineral powder in skin-safe colours. Each shade is named on the label, like fruit green or lemon yellow." },
-      { name: "Titanium dioxide", match: "titanium", text: "A white mineral pigment, for the brightest white parts of a bar." },
-      { name: "Activated charcoal", match: "charcoal", text: "For the deep black swirls." },
+      { name: "Mica", match: "mica", text: "Fine mineral powder in skin-safe colors. Each shade is named on the label, like fruit green or lemon yellow." },
+      { name: "Titanium Dioxide", match: "titanium", text: "A white mineral pigment, for the brightest white parts of a bar." },
+      { name: "Activated Charcoal", match: "charcoal", text: "For the deep black swirls." },
     ],
   },
   {
@@ -58,8 +58,8 @@ const GLOSSARY = [
 ];
 
 const LEFT_OUT = [
-  ["Palm oil", "Not in any bar, in any form."],
-  ["Sulfates and detergents", "Real soap cleans on its own. There’s nothing to add."],
+  ["Palm Oil", "Not in any bar, in any form."],
+  ["Sulfates and Detergents", "Real soap cleans on its own. There’s nothing to add."],
   ["Parabens", "A cured bar of soap doesn’t need them."],
 ];
 
@@ -83,7 +83,7 @@ export default async function IngredientsPage() {
 
   return (
     <>
-      <PageHeader title="Everything that goes into a bar.">
+      <PageHeader title="Everything That Goes Into Our Bars.">
         <p>
           Here’s what we use and why. Each bar’s page lists its own
           ingredients in full, so you always know exactly what you’re
@@ -94,7 +94,7 @@ export default async function IngredientsPage() {
       <section className="wrap pb-20">
         <div className="grid gap-6 border border-line bg-surface p-8 md:grid-cols-12 md:gap-8 md:p-12">
           <h2 className="text-[2rem] leading-tight md:col-span-4">
-            A word about lye
+            A Word About Lye
           </h2>
           <div className="space-y-4 text-ink-soft md:col-span-8">
             <p>
@@ -145,7 +145,7 @@ export default async function IngredientsPage() {
       <section className="mt-10 bg-night text-on-night">
         <div className="wrap grid gap-12 py-20 lg:grid-cols-12 lg:gap-8 lg:py-28">
           <div className="lg:col-span-4">
-            <h2 className="text-section">What we leave out.</h2>
+            <h2 className="text-section">What We Leave Out.</h2>
             <p className="mt-4 max-w-xs text-on-night-muted">
               Just as important as what goes in.
             </p>
@@ -166,10 +166,10 @@ export default async function IngredientsPage() {
 
       <section className="wrap py-20 lg:py-24">
         <div className="max-w-2xl">
-          <h2 className="text-[2rem] leading-tight">Sensitive skin or allergies?</h2>
+          <h2 className="text-[2rem] leading-tight">Sensitive Skin or Allergies?</h2>
           <p className="mt-4 text-ink-soft">
             Natural isn’t the same as gentle for everyone. Fragrance can irritate skin that
-            reacts easily. Neem has no added scent or colour, so it’s the gentlest
+            reacts easily. Neem has no added scent or color, so it’s the gentlest
             place to start. Try a little on your inner arm first, and{" "}
             <Link href="/contact" className="link text-ink">
               ask us

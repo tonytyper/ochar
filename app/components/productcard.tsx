@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/lib/products";
-import { formatPrice, site } from "@/lib/site";
+import { formatPrice } from "@/lib/site";
 import ProductImage from "./productart";
 import QuickAdd from "./quickadd";
 
@@ -55,9 +55,6 @@ export default function ProductCard({
             {formatPrice(product.price)}
           </span>
         </div>
-        {site.opening && product.in_stock && (
-          <p className="mt-1 text-[0.9rem] leading-snug text-leaf">{site.opening} price</p>
-        )}
         <p className="mt-1.5 hidden max-w-[34ch] text-[1rem] leading-snug text-ink-soft sm:block">
           {product.summary}
         </p>

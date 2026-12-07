@@ -6,21 +6,21 @@ import ProductImage from "@/app/components/productart";
 import { getProducts } from "@/lib/products";
 import { formatPrice, inWords, site } from "@/lib/site";
 
-// picks up catalogue changes from supabase without a redeploy
+// picks up catalog changes from supabase without a redeploy
 export const revalidate = 300;
 
 const STEPS = [
   {
     title: "Weigh",
-    text: "Olive, coconut and castor oil and shea butter, measured to the gram. The recipe decides how hard the bar is and how it lathers.",
+    text: "Olive, coconut and castor oil and shea butter, weighed to a fraction of an ounce. The recipe decides how hard the bar is and how it lathers.",
   },
   {
     title: "Pour",
-    text: "The oils meet the lye, then the scent and colour go in, and the swirls are poured by hand into moulds.",
+    text: "The oils meet the lye, then the scent and color go in, and the swirls are poured by hand into molds.",
   },
   {
     title: "Cut",
-    text: "A day or two later the loaf comes out of the mould and is cut into bars by hand.",
+    text: "A day or two later the loaf comes out of the mold and is cut into bars by hand.",
   },
   {
     title: "Cure",
@@ -34,7 +34,7 @@ const GOES_IN = [
   "Castor oil",
   "Shea butter",
   "Vitamin E",
-  "Skin-safe micas for colour",
+  "Skin-safe micas for color",
   "A scent, unless the bar is unscented",
 ];
 
@@ -53,22 +53,22 @@ export default async function Home() {
   const benefits = [
     {
       icon: Hourglass,
-      title: `Cured ${inWords(site.cureWeeks)} weeks`,
+      title: `Cured ${inWords(site.cureWeeks, true)} Weeks`,
       text: "Every bar rests on the rack until it’s hard, mild and long-lasting.",
     },
     {
       icon: Leaf,
-      title: "Made by hand",
+      title: "Made by Hand",
       text: "Poured, cut and boxed by our family, about ten bars at a time.",
     },
     {
       icon: List,
-      title: "Every ingredient listed",
-      text: "What’s on the label is what’s in the bar, down to the colour.",
+      title: "Every Ingredient Listed",
+      text: "What’s on the label is what’s in the bar, down to the color.",
     },
     {
       icon: Tag,
-      title: `${percent}% off ${inWords(minBars)} or more`,
+      title: `${percent}% Off ${inWords(minBars, true)} or More`,
       text: "Mix any scents you like. It comes off in your cart.",
     },
   ];
@@ -96,7 +96,7 @@ export default async function Home() {
       <section className="wrap py-20 lg:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="text-section">Shop the soaps</h2>
+            <h2 className="text-section">Shop the Soaps</h2>
             <p className="mt-3 max-w-xl text-ink-soft">
               {inWords(forSale.length, true)} bars ready to send, each one
               numbered on its box.
@@ -119,7 +119,7 @@ export default async function Home() {
           <div className="wrap grid items-center gap-12 py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
             <div className="lg:col-span-5">
               <h2 className="text-section">
-                {inWords(minBars, true)} bars, {percent}% off.
+                {inWords(minBars, true)} Bars, {percent}% Off.
               </h2>
               <p className="mt-5 max-w-md text-[1.2rem] leading-relaxed text-ink-soft">
                 Pick any {inWords(minBars)} or more, in any mix of scents, and{" "}
@@ -169,12 +169,12 @@ export default async function Home() {
             </p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
-            <h2 className="text-section">Named for the simplest word we know.</h2>
+            <h2 className="text-section">Named for the Simplest Word We Know.</h2>
             <p className="mt-6 text-[1.2rem] leading-relaxed text-pomegranate-50/90">
               We’re the Tonoyans, from Las Vegas. We wanted a clean, simple
               soap for ourselves, and it turned out too good not to share. Mom
               and Dad make every batch together, and our family does the rest
-              too, from picking the colours to designing the labels.
+              too, from picking the colors to designing the labels.
             </p>
             <Link
               href="/about"
@@ -191,7 +191,7 @@ export default async function Home() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <h2 className="text-section">
-              {inWords(site.cureWeeks, true)} weeks from pot to bar.
+              {inWords(site.cureWeeks, true)} Weeks From Pot to Bar.
             </h2>
             <p className="mt-6 max-w-sm text-ink-soft">
               Cold process is the old, slow way of making soap. It keeps the
@@ -216,9 +216,9 @@ export default async function Home() {
       <section className="border-t border-line bg-surface">
         <div className="wrap grid gap-14 py-24 lg:grid-cols-12 lg:gap-8 lg:py-32">
           <div className="lg:col-span-5">
-            <h2 className="text-section">Nothing you’d have to look up.</h2>
+            <h2 className="text-section">Nothing You’d Have to Look Up.</h2>
             <p className="mt-6 max-w-md text-ink-soft">
-              Every bar lists exactly what’s in it, down to the colour. If a word
+              Every bar lists exactly what’s in it, down to the color. If a word
               on the label is unfamiliar, it’s on our ingredients page with a
               line about why it’s there.
             </p>
@@ -228,7 +228,7 @@ export default async function Home() {
           </div>
           <div className="grid gap-12 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
             <div>
-              <h3 className="eyebrow font-serif text-leaf">What goes in</h3>
+              <h3 className="eyebrow font-serif text-leaf">What Goes In</h3>
               <ul className="mt-4 border-t border-line-strong">
                 {GOES_IN.map((item) => (
                   <li key={item} className="border-b border-line-strong py-3">
@@ -238,7 +238,7 @@ export default async function Home() {
               </ul>
             </div>
             <div>
-              <h3 className="eyebrow font-serif text-primary">What stays out</h3>
+              <h3 className="eyebrow font-serif text-primary">What Stays Out</h3>
               <ul className="mt-4 border-t border-line-strong">
                 {STAYS_OUT.map((item) => (
                   <li key={item} className="border-b border-line-strong py-3 text-ink-soft">
@@ -257,7 +257,7 @@ export default async function Home() {
           <div className="wrap py-20 lg:py-28">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <h2 className="text-section">Coming soon</h2>
+                <h2 className="text-section">Coming Soon</h2>
                 <p className="mt-3 max-w-xl text-ink-soft">
                   On the curing rack now. Each one is ready to order after its{" "}
                   {inWords(site.cureWeeks)}-week cure.
@@ -279,7 +279,7 @@ export default async function Home() {
       {/* last word */}
       <section className="border-t border-line bg-sunken">
         <div className="wrap flex flex-col items-center py-16 text-center lg:py-20">
-          <h2 className="text-section">Small batches, gone quickly.</h2>
+          <h2 className="text-section">Small Batches, Gone Quickly.</h2>
           <p className="mt-4 max-w-lg text-[1.15rem] text-ink-soft">
             Each scent is made about ten bars at a time. Shipping starts at{" "}
             {formatPrice(site.shipping.rates[0].price)}, and every order is

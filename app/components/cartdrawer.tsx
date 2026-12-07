@@ -71,7 +71,7 @@ export default function CartDrawer({
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
           <h2 className="text-[1.6rem] leading-none">
-            Your cart
+            Your Cart
             {totals && totals.bars > 0 && (
               <span className="ml-2 font-serif text-[1rem] text-muted tabular-nums lining-nums">
                 ({totals.bars})

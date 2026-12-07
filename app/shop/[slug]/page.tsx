@@ -18,6 +18,7 @@ import { averageRating, getReviews } from "@/lib/reviews";
 import {
   discountLine,
   formatPrice,
+  ounces,
   shippingSentence,
   site,
   siteUrl,
@@ -152,12 +153,9 @@ export default async function ProductPage({ params }: Props) {
               </span>
               <span className="text-muted">
                 ·{" "}
-                {product.weight ? `${product.weight} g` : `about ${site.barWeight}`}
+                {product.weight ? ounces(product.weight) : `about ${site.barWeight}`}
               </span>
             </p>
-            {site.opening && product.in_stock && (
-              <p className="mt-2 text-[1.05rem] text-leaf">{site.opening} price</p>
-            )}
             <p
               className={`mt-2 text-[0.98rem] ${product.in_stock ? "text-leaf" : "text-primary"}`}
             >
@@ -230,14 +228,14 @@ export default async function ProductPage({ params }: Props) {
             )}
 
             <div className="mt-6 border-t border-line">
-              <Disclosure title="Making it last">
+              <Disclosure title="Making It Last">
                 <p>
                   Keep the bar out of standing water and let it dry between
                   uses on a dish that drains. A dry bar stays hard and lasts
                   weeks longer than one left in a puddle.
                 </p>
               </Disclosure>
-              <Disclosure title="Shipping and returns">
+              <Disclosure title="Shipping and Returns">
                 <p>
                   Orders are sent within {shipping.processingDays}.{" "}
                   {shippingSentence()}
@@ -270,7 +268,7 @@ export default async function ProductPage({ params }: Props) {
         <section className="border-t border-line">
           <div className="wrap py-20 lg:py-28">
             <div className="flex flex-wrap items-end justify-between gap-6">
-              <h2 className="text-section">You might also like</h2>
+              <h2 className="text-section">You Might Also Like</h2>
               <Link href="/shop" className="link text-lg text-ink">
                 See all soaps
               </Link>

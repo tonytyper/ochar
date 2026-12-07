@@ -4,7 +4,7 @@ import PageHeader from "@/app/components/pageheader";
 import { formatPrice, shippingRates, site, usOnly } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Shipping and returns",
+  title: "Shipping and Returns",
   description: "How and when ochar orders ship, what it costs, and what to do if something goes wrong.",
 };
 
@@ -13,7 +13,7 @@ export default function ShippingReturnsPage() {
 
   return (
     <>
-      <PageHeader title="Shipping and returns">
+      <PageHeader title="Shipping and Returns">
         <p>
           The short version: packed by hand and sent quickly. All sales are final, but if we
           send you the wrong bar, we’ll fix it.
@@ -22,7 +22,7 @@ export default function ShippingReturnsPage() {
 
       <div className="wrap pb-24 lg:pb-32">
         <div className="prose-ochar border-t border-line pt-4">
-          <h2>When your order ships</h2>
+          <h2>When Your Order Ships</h2>
           <p>
             Every order is packed by hand and sent within {shipping.processingDays}. In busy
             weeks, like the run-up to the holidays, it can take a little longer, and we’ll email
@@ -31,7 +31,7 @@ export default function ShippingReturnsPage() {
             you a tracking number.
           </p>
 
-          <h2>What it costs</h2>
+          <h2>What It Costs</h2>
           <p>
             Orders go by USPS Ground Advantage, with tracking. The cost depends on how many bars
             are in the box:
@@ -48,14 +48,14 @@ export default function ShippingReturnsPage() {
           </table>
           <p>You’ll always see the exact cost in your cart before you pay.</p>
 
-          <h2>Where we ship</h2>
+          <h2>Where We Ship</h2>
           <p>
             {usOnly
               ? "For now we only ship within the United States."
               : "We ship to the countries offered at checkout."}
           </p>
 
-          <h2>All sales are final</h2>
+          <h2>All Sales Are Final</h2>
           <p>
             Soap is a personal care product. Once a bar has left us, we can’t take it back and
             sell it to someone else, so we don’t accept returns or exchanges, and we can’t refund
@@ -63,7 +63,7 @@ export default function ShippingReturnsPage() {
             address before you pay.
           </p>
 
-          <h2>If we send the wrong item</h2>
+          <h2>If We Send the Wrong Item</h2>
           <p>
             This is the one case we refund. If the bar in your box isn’t the one you ordered,
             email us at <a href={`mailto:${email}`}>{email}</a> within {shipping.claimDays} days
@@ -71,12 +71,12 @@ export default function ShippingReturnsPage() {
             refund it if that soap has sold out. You don’t need to send the wrong one back.
           </p>
 
-          <h2>Damaged or lost in the post</h2>
+          <h2>Damaged or Lost in the Mail</h2>
           <p>
-            Every bar is boxed and packed with care, but once a parcel is with USPS, it’s out of
-            our hands, and we can’t replace or refund parcels that are damaged, delayed or lost
-            in the post. If tracking says your parcel was delivered but it isn’t there, check
-            with neighbours and your local post office.
+            Every bar is boxed and packed with care, but once a package is with USPS, it’s out of
+            our hands, and we can’t replace or refund packages that are damaged, delayed or lost
+            in the mail. If tracking says your package was delivered but it isn’t there, check
+            with neighbors and your local post office.
           </p>
 
           <h2>Refunds</h2>

@@ -20,7 +20,7 @@ export default function HeroSection({ products }: { products: Product[] }) {
     <section className="wrap grid items-center gap-10 pb-16 pt-8 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-14">
       <div className="lg:col-span-5 lg:pr-6">
         <h1 className="text-hero text-ink animate-rise">
-          Soap, made slowly and by hand.
+          Soap, Made Slowly and by Hand.
         </h1>
         <p className="mt-7 max-w-120 text-[1.3rem] leading-relaxed text-ink-soft animate-rise [animation-delay:90ms]">
           Olive, coconut and castor oil, shea butter and a{" "}

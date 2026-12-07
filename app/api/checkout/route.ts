@@ -37,7 +37,7 @@ async function discountCoupon(stripe: Stripe) {
 }
 
 // turns the cart into a stripe checkout page and hands back its url. prices
-// come from the catalogue here on the server, never from the browser
+// come from the catalog here on the server, never from the browser
 export async function POST(request: NextRequest) {
   const stripe = getStripe();
   if (!stripe) {

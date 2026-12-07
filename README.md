@@ -14,7 +14,7 @@ npm run dev
 ```
 
 Then open http://localhost:3000. Nothing needs setting up first: without any
-keys the shop runs on the catalogue in `lib/products.ts`, and the cart offers "order by
+keys the shop runs on the catalog in `lib/products.ts`, and the cart offers "order by
 email" instead of card checkout.
 
 ## Where to change things
@@ -22,7 +22,7 @@ email" instead of card checkout.
 | What | Where |
 | --- | --- |
 | Email, shipping rates, the six-bar discount, bar weight, return window | `lib/site.ts` |
-| Colours and fonts | `app/globals.css` |
+| Colors and fonts | `app/globals.css` |
 | Products | the Supabase `products` table (until then, the bottom of `lib/products.ts`) |
 | Home page | `app/page.tsx` and `app/components/herosection.tsx` |
 | Our story, FAQ, ingredients | `app/about`, `app/faq`, `app/ingredients` |
@@ -54,11 +54,11 @@ step 3 and take payments later.
 > `.env.local` still points at the old Supabase project, which no longer
 > exists. Replace those two lines with the new project's values. Until you
 > do, every page waits a few seconds for the dead address before falling back
-> to the catalogue in the code, and `npm run build` fails on purpose (see "How it
+> to the catalog in the code, and `npm run build` fails on purpose (see "How it
 > fits together").
 
 **Photos.** Every bar is shown in a 4:3 landscape frame, cropped to fill. Use
-JPGs at least 2000px wide, with the bar roughly centred. If your camera shoots
+JPGs at least 2000px wide, with the bar roughly centered. If your camera shoots
 3:2, change `--aspect-photo` in `app/globals.css` to `3 / 2`. For a photo at
 the top of the home page, set `heroImage` in `lib/site.ts`.
 
@@ -66,8 +66,8 @@ the top of the home page, set `heroImage` in `lib/site.ts`.
 `approved` to show one. Publish honest reviews whether they're good or bad, and
 only leave out spam and abuse.
 
-**Grand opening:** the banner and the "Grand opening price" notes come from
-`opening` in `lib/site.ts`. Empty it when the opening is over.
+**Grand opening:** the banner comes from `opening` in `lib/site.ts`. Empty it
+when the opening is over.
 
 **Contact messages** land in the `messages` table. Supabase doesn't email you
 when one arrives. To get an email, add a Database Webhook on that table, or
@@ -98,20 +98,20 @@ check the table now and then.
 7. **Going live**: activate the account, then swap in the `sk_live_...` key
    and make a live-mode webhook with its own signing secret.
 
-Prices are always taken from the catalogue on the server, never from the
+Prices are always taken from the catalog on the server, never from the
 browser, so a cart can't be edited to pay less.
 
 ### 3. Vercel: hosting
 
 1. Push the repo to GitHub, then import it at
-   [vercel.com/new](https://vercel.com/new). Vercel recognises Next.js on its
+   [vercel.com/new](https://vercel.com/new). Vercel recognizes Next.js on its
    own.
 2. Add the environment variables from `.env.example` under **Settings →
    Environment Variables**.
 3. Deploy. Add your domain under **Settings → Domains**, set
    `NEXT_PUBLIC_SITE_URL` to it, and redeploy.
 
-Catalogue changes in Supabase show up on the site within five minutes. No
+Catalog changes in Supabase show up on the site within five minutes. No
 redeploy needed.
 
 ## Before launch
@@ -129,15 +129,15 @@ redeploy needed.
 - **Pages** are server components. They call `getProducts()` from
   `lib/products.ts` directly and are rebuilt every five minutes.
 - **Products** come from Supabase when the table exists and has rows. If it
-  doesn't, the catalogue at the bottom of `lib/products.ts` is used.
+  doesn't, the catalog at the bottom of `lib/products.ts` is used.
   If Supabase is set up but can't be reached, production pages keep their last
   good version and checkout refuses, rather than quietly showing the in-code
-  catalogue at made-up prices.
+  catalog at made-up prices.
 - **The cart** lives in the browser's localStorage (`lib/cart.ts`). It only
   stores which bars and how many. Names and prices are always looked up fresh.
 - **Checkout** (`app/api/checkout/route.ts`) builds a Stripe Checkout page from
   the cart and sends the customer there. Afterwards they land on
   `/checkout/success`, and Stripe calls `/api/stripe/webhook` to record the
   order.
-- **Bars without a photo** are drawn as their paper label on a coloured ground
-  (`app/components/productart.tsx`), coloured by each bar's `tone`.
+- **Bars without a photo** are drawn as their paper label on a colored ground
+  (`app/components/productart.tsx`), colored by each bar's `tone`.

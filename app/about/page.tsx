@@ -5,22 +5,22 @@ import PageHeader from "@/app/components/pageheader";
 import { inWords, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our story",
+  title: "Our Story",
   description:
     "Ochar is the Armenian word for soap. We're the Tonoyans, and we make every bar ourselves.",
 };
 
 const VALUES = [
   {
-    title: "Short labels",
+    title: "Short Labels",
     text: "Every ingredient is listed on every bar, in plain words. If we wouldn’t want to explain it, it doesn’t go in.",
   },
   {
-    title: "Slow soap",
+    title: "Slow Soap",
     text: `Cold process and a ${inWords(site.cureWeeks)}-week cure. It takes longer, and it makes a harder, milder bar that lasts.`,
   },
   {
-    title: "Made by us",
+    title: "Made by Us",
     text: "Mom and Dad make every batch together. The mixing, cutting, boxes and labels are all done by our family.",
   },
 ];
@@ -28,13 +28,13 @@ const VALUES = [
 const TIMELINE = [
   {
     when: "Day one",
-    title: "Weigh and pour",
-    text: "Oils and butters are weighed to the gram, warmed, and brought together with lye. Scent and colour go in last, then the swirls are poured by hand into moulds and left to set.",
+    title: "Weigh and Pour",
+    text: "Oils and butters are weighed to a fraction of an ounce, warmed, and brought together with lye. Scent and color go in last, then the swirls are poured by hand into molds and left to set.",
   },
   {
     when: "Day two",
     title: "Cut",
-    text: "The loaf comes out of its mould, firm but still soft enough to slice, and is cut into bars by hand.",
+    text: "The loaf comes out of its mold, firm but still soft enough to slice, and is cut into bars by hand.",
   },
   {
     when: `Weeks one to ${inWords(site.cureWeeks)}`,
@@ -43,7 +43,7 @@ const TIMELINE = [
   },
   {
     when: "After that",
-    title: "Trim and box",
+    title: "Trim and Box",
     text: "Edges are smoothed, each bar is checked, and it goes into its box, ready for the shop.",
   },
 ];
@@ -51,7 +51,7 @@ const TIMELINE = [
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title={`From ${site.family} to you.`} />
+      <PageHeader title={`From ${site.family} to You.`} />
 
       <section className="wrap grid gap-16 pb-24 lg:grid-cols-12 lg:gap-8 lg:pb-32">
         <div className="space-y-6 text-[1.25rem] leading-relaxed text-ink-soft lg:col-span-7">
@@ -63,13 +63,13 @@ export default function AboutPage() {
           <p>
             We liked it far more than anything we’d been buying, and it turned
             out too good not to share. The recipe has grown a little since
-            then, with more oils, colours and scents, and everything in a bar
+            then, with more oils, colors and scents, and everything in a bar
             is still written on its label.
           </p>
           <p>
             Mom and Dad make the soap together, and each batch takes days of
             work before it even starts to cure. We do all of it ourselves. We
-            mix the oils and lye, pick the colours, cut the bars, put the boxes
+            mix the oils and lye, pick the colors, cut the bars, put the boxes
             together and design the labels that go on them.
           </p>
           <p>
@@ -108,7 +108,7 @@ export default function AboutPage() {
 
       <section className="wrap py-24 lg:py-32">
         <div className="max-w-2xl">
-          <h2 className="text-section">How a bar comes to be.</h2>
+          <h2 className="text-section">How a Bar Comes to Be.</h2>
           <p className="mt-5 text-ink-soft">
             Cold process soap can’t be rushed. Here’s what happens between the
             first weigh-in and the day a bar goes on sale.
@@ -133,7 +133,7 @@ export default function AboutPage() {
 
       <section className="wrap flex flex-col items-center pb-24 text-center lg:pb-32">
         <Sprig className="h-24 w-10 text-primary" />
-        <h2 className="mt-7 text-section">Come and smell the shelf.</h2>
+        <h2 className="mt-7 text-section">Come and Smell the Shelf.</h2>
         <p className="mt-4 max-w-md text-[1.2rem] text-ink-soft">
           Or as close as a website gets. Every bar has its ingredients listed
           in full.

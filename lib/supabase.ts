@@ -9,7 +9,7 @@ const secretKey = process.env.SUPABASE_SECRET_KEY;
 export const IMAGE_BUCKET = "product-images";
 
 // returns null when the env vars are missing, so the app can fall back to the
-// local catalogue. this file used to call createClient straight away, which
+// local catalog. this file used to call createClient straight away, which
 // crashed every page whenever the variables weren't set.
 export function getSupabase() {
   if (!url || !publishableKey) {

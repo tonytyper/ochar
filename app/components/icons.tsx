@@ -1,5 +1,5 @@
 // small line icons for the benefit strip and the notes under the buy button.
-// drawn on a 24 grid, in the current text colour
+// drawn on a 24 grid, in the current text color
 
 type IconProps = { className?: string };
 

@@ -6,7 +6,7 @@ export default function NotFound() {
     <section className="wrap flex flex-col items-center py-24 text-center lg:py-32">
       <Sprig className="h-28 w-12 -rotate-12 text-primary" />
       <p className="eyebrow mt-8">Page not found</p>
-      <h1 className="mt-4 text-title">This page has slipped away.</h1>
+      <h1 className="mt-4 text-title">This Page Has Slipped Away.</h1>
       <p className="mt-6 max-w-md text-[1.2rem] text-ink-soft">
         Like a bar off a wet dish. The link may be old, or the page may have
         moved.

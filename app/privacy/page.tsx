@@ -23,7 +23,7 @@ export default function PrivacyPage() {
             website, and what we do with it. We keep it to what we need to get soap to you.
           </p>
 
-          <h2>What we collect</h2>
+          <h2>What We Collect</h2>
           <ul>
             <li>
               <strong>When you order:</strong> your name, email address, shipping and billing
@@ -47,14 +47,14 @@ export default function PrivacyPage() {
             We don’t use advertising or tracking cookies, and we don’t run analytics on this site.
           </p>
 
-          <h2>How we use it</h2>
+          <h2>How We Use It</h2>
           <p>
             To pack and ship your order, send your receipt and any updates about it, answer your
             messages, and keep the records we’re required to for tax and accounting. We don’t sell
             your information, and we won’t send you marketing emails unless you’ve asked for them.
           </p>
 
-          <h2>Who else handles it</h2>
+          <h2>Who Else Handles It</h2>
           <p>A few services help us run the shop, and only see what they need to:</p>
           <ul>
             <li>Stripe, which takes payments.</li>
@@ -66,13 +66,13 @@ export default function PrivacyPage() {
             </li>
           </ul>
 
-          <h2>How long we keep it</h2>
+          <h2>How Long We Keep It</h2>
           <p>
             Order records are kept for as long as tax and accounting rules require. Messages are
             kept only as long as they’re useful, and you can ask us to delete yours at any time.
           </p>
 
-          <h2>Your choices</h2>
+          <h2>Your Choices</h2>
           <p>
             You can ask to see, correct or delete the information we hold about you by emailing{" "}
             <a href={`mailto:${email}`}>{email}</a>. We’ll reply within 30 days. You can empty

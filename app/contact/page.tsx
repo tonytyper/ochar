@@ -6,7 +6,7 @@ import { contactTopics, site } from "@/lib/site";
 import { canSave } from "@/lib/supabase";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact Us",
   description:
     "Questions about an order, a bar, gifts or wholesale. Write to the Tonoyan family behind ochar.",
 };
@@ -25,7 +25,7 @@ function Detail({ title, children }: { title: string; children: React.ReactNode 
 export default function ContactPage() {
   return (
     <>
-      <PageHeader title="Write to us.">
+      <PageHeader title="Contact Us">
         <p>
           About an order, a bar, or anything else. We read every message
           ourselves and usually reply within a couple of days.
@@ -43,7 +43,7 @@ export default function ContactPage() {
             </a>
           </Detail>
           {site.location && (
-            <Detail title="Where we are">
+            <Detail title="Where We Are">
               <p>{site.location}</p>
             </Detail>
           )}
@@ -71,14 +71,14 @@ export default function ContactPage() {
               </a>
             </Detail>
           )}
-          <Detail title="Gifts and wholesale">
+          <Detail title="Gifts and Wholesale">
             <p>
               Planning a wedding, stocking a shop shelf or buying for a crowd?
               Tell us how many bars and when you need them. Bigger orders need
               some notice, because of the cure.
             </p>
           </Detail>
-          <Detail title="Before you write">
+          <Detail title="Before You Write">
             <p>
               Questions about shipping or ingredients may already be answered
               in the{" "}

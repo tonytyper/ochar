@@ -4,7 +4,7 @@
 
 -- products -----------------------------------------------------------------
 -- the site reads this table when it exists and has rows. until then it shows
--- the stand-in catalogue at the bottom of lib/products.ts
+-- the stand-in catalog at the bottom of lib/products.ts
 
 create table if not exists public.products (
   id          uuid primary key default gen_random_uuid(),
@@ -17,7 +17,7 @@ create table if not exists public.products (
   price       numeric(8, 2) not null check (price >= 0),
   image_url   text,                         -- a file name in the product-images bucket, or a full url
   gallery     text[] not null default '{}', -- more photos for the bar's page, same format
-  tone        text,                         -- label colour when there's no photo: lavender, sea,
+  tone        text,                         -- label color when there's no photo: lavender, sea,
                                             -- orris, chamomile, apricot, sage, oat, fir, rose, clay
   status      text not null default 'for-sale'
               check (status in ('for-sale', 'curing', 'out-of-stock')),

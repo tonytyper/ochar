@@ -8,7 +8,7 @@ import { checkoutEnabled } from "@/lib/stripe";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Your cart",
+  title: "Your Cart",
   robots: { index: false },
 };
 
@@ -17,7 +17,7 @@ export default async function CartPage() {
 
   return (
     <>
-      <PageHeader title="Your cart" />
+      <PageHeader title="Your Cart" />
       <section className="wrap pb-24 lg:pb-32">
         <CartView
           products={products}

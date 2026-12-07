@@ -7,7 +7,7 @@ import { formatPrice, site } from "@/lib/site";
 import { getStripe } from "@/lib/stripe";
 
 export const metadata: Metadata = {
-  title: "Thank you",
+  title: "Thank You",
   robots: { index: false },
 };
 
@@ -47,8 +47,8 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
       <Sprig className="h-28 w-12 text-primary" />
       <h1 className="mt-8 text-title">
         {complete
-          ? `Thank you${firstName ? `, ${firstName}` : ""}.`
-          : "Thank you for stopping by."}
+          ? `Thank You${firstName ? `, ${firstName}` : ""}.`
+          : "Thank You for Stopping By."}
       </h1>
 
       {complete ? (

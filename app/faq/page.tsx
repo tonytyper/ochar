@@ -14,7 +14,7 @@ const { shipping } = site;
 
 const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] }[] = [
   {
-    title: "Orders and shipping",
+    title: "Orders and Shipping",
     questions: [
       {
         q: "When will my order ship?",
@@ -70,7 +70,7 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
           <p>
             Orders are final once they’re paid for, so please check yours
             before you check out. If the shipping address is wrong, write to
-            us straight away, and we’ll correct it if the parcel hasn’t gone
+            us right away, and we’ll correct it if the package hasn’t gone
             out yet.
           </p>
         ),
@@ -91,7 +91,7 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
     ],
   },
   {
-    title: "The soap",
+    title: "The Soap",
     questions: [
       {
         q: "Is there lye in your soap?",
@@ -115,12 +115,12 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
         ),
       },
       {
-        q: "What gives the soap its scent and colour?",
+        q: "What gives the soap its scent and color?",
         a: (
           <p>
-            Most bars are scented with a skin-safe fragrance and coloured with
+            Most bars are scented with a skin-safe fragrance and colored with
             micas, and each one is named on the label. If you’d rather avoid
-            both, Neem has no added scent or colour.
+            both, Neem has no added scent or color.
           </p>
         ),
       },
@@ -147,7 +147,7 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
     ],
   },
   {
-    title: "Care and skin",
+    title: "Care and Skin",
     questions: [
       {
         q: "How do I make a bar last?",
@@ -172,7 +172,7 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
         q: "I have sensitive skin or allergies. Which bar should I choose?",
         a: (
           <p>
-            Start with Neem, which has no added scent or colour, and
+            Start with Neem, which has no added scent or color, and
             patch test before using it all over. If you’re unsure,{" "}
             <Link href="/contact">ask us</Link> and we’ll tell you exactly
             what’s in a batch.
@@ -182,10 +182,10 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
     ],
   },
   {
-    title: "Gifts and bigger orders",
+    title: "Gifts and Bigger Orders",
     questions: [
       {
-        q: "Do you do gifts, favours or wholesale?",
+        q: "Do you do gifts, favors or wholesale?",
         a: (
           <p>
             <Link href="/contact">Get in touch</Link> and tell us what you have
@@ -201,7 +201,7 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
 export default function FaqPage() {
   return (
     <>
-      <PageHeader title="Questions, answered.">
+      <PageHeader title="Frequently Asked Questions">
         <p>
           The things we’re asked most. If yours isn’t here,{" "}
           <Link href="/contact" className="link text-ink">

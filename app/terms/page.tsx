@@ -4,7 +4,7 @@ import PageHeader from "@/app/components/pageheader";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of sale",
+  title: "Terms of Sale",
   description: "The terms that apply when you buy from ochar.",
 };
 
@@ -13,7 +13,7 @@ export default function TermsPage() {
 
   return (
     <>
-      <PageHeader title="Terms of sale">
+      <PageHeader title="Terms of Sale">
         <p>Last updated {site.policiesUpdated}.</p>
       </PageHeader>
 
@@ -25,9 +25,9 @@ export default function TermsPage() {
             <a href={`mailto:${email}`}>{email}</a>. By placing an order, you agree to them.
           </p>
 
-          <h2>Our soap</h2>
+          <h2>Our Soap</h2>
           <p>
-            Every bar is made by hand in small batches, so size, colour and scent vary a little
+            Every bar is made by hand in small batches, so size, color and scent vary a little
             from bar to bar and from the photos. Weights are approximate.
           </p>
           <p>
@@ -37,7 +37,7 @@ export default function TermsPage() {
             intended to diagnose, treat, cure or prevent any disease.
           </p>
 
-          <h2>Prices and payment</h2>
+          <h2>Prices and Payment</h2>
           <p>
             Prices are in US dollars and can change. You pay the price shown when you place your
             order. Shipping is shown before you pay, and any sales tax that
@@ -49,14 +49,14 @@ export default function TermsPage() {
             having a full refund.
           </p>
 
-          <h2>Your order</h2>
+          <h2>Your Order</h2>
           <p>
             Your order is accepted once payment goes through and you’ve received your receipt. We
             may cancel an order and refund it in full if a bar is no longer available, if there was
             an error in its price or description, or if we suspect fraud.
           </p>
 
-          <h2>Shipping, returns and refunds</h2>
+          <h2>Shipping, Returns and Refunds</h2>
           <p>
             These are covered on our <Link href="/shipping-returns">shipping and returns</Link>{" "}
             page, which forms part of these terms.
@@ -69,7 +69,7 @@ export default function TermsPage() {
             law.
           </p>
 
-          <h2>Governing law</h2>
+          <h2>Governing Law</h2>
           <p>
             These terms are governed by the laws of the United States and of the state where{" "}
             {legalName} is registered.

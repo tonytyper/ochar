@@ -62,7 +62,7 @@ export default function Reviews({
           )}
           {canWrite && (
             <>
-              <Disclosure title="Write a review">
+              <Disclosure title="Write a Review">
                 <ReviewForm slug={slug} />
               </Disclosure>
               <p className="mt-4 text-[0.95rem] text-muted">

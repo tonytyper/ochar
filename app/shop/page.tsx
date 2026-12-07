@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/app/components/pageheader";
-import ProductCard, { GRID } from "@/app/components/productcard";
+import Shelves from "@/app/components/shelves";
 import { getProducts, type Product } from "@/lib/products";
 import { discountLine, formatPrice, inWords, site, STATUSES, type SoapStatus } from "@/lib/site";
 
@@ -31,7 +31,7 @@ export default async function ShopPage() {
 
   return (
     <>
-      <PageHeader title="Our soaps">
+      <PageHeader title="Our Soaps">
         <p>
           Every bar is cured for {inWords(site.cureWeeks)} weeks and cut by
           hand. Each one is numbered, so you can always find the same batch
@@ -50,36 +50,16 @@ export default async function ShopPage() {
       </PageHeader>
 
       <div className="wrap pb-24 lg:pb-32">
-        {groups.map((group, g) => (
-          <section
-            key={group.status}
-            id={group.status}
-            className={`border-t border-line pt-10 ${g > 0 ? "mt-20 lg:mt-28" : ""}`}
-          >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-              <h2 className="text-section">{group.title}</h2>
-              <p className="text-ink-soft">{group.blurb}</p>
-            </div>
-            <div className={`mt-10 ${GRID}`}>
-              {group.products.map((product, i) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  preload={g === 0 && i < 4}
-                />
-              ))}
-            </div>
-          </section>
-        ))}
+        <Shelves shelves={groups} />
       </div>
 
       <section className="border-t border-line bg-sunken">
         <dl className="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
           {[
-            ["Every bar", `About ${site.barWeight} on average, cut by hand, so no two are quite the same size.`],
+            ["Every Bar", `About ${site.barWeight} on average, cut by hand, so no two are quite the same size.`],
             ["Ingredients", "Listed in full on each bar's page, just as on the box."],
             ["Shipping", `Sent within ${site.shipping.processingDays}, from ${formatPrice(site.shipping.rates[0].price)}. ${discountLine()}.`],
-            ["Sensitive skin", "Patch test a new bar first, and ask us if you are unsure which to choose."],
+            ["Sensitive Skin", "Patch test a new bar first, and ask us if you are unsure which to choose."],
           ].map(([term, detail]) => (
             <div key={term}>
               <dt className="font-display text-[1.45rem]">{term}</dt>

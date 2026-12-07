@@ -5,8 +5,8 @@ export const site = {
   legalName: "Ochar Soap",
   family: "the Tonoyans",
   motto: "Our goal is quality",
-  // the banner at the very top, and the note beside each price. empty it once
-  // the opening is over
+  // the banner at the very top, beside the discount. empty it once the opening
+  // is over
   opening: "Grand opening",
   description:
     "Homemade soap from the Tonoyan family, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
@@ -16,8 +16,8 @@ export const site = {
   // full urls. leave one empty to hide its link
   facebook: "https://www.facebook.com/profile.php?id=61593950889184",
   instagram: "",
-  // bars vary. this is about the average
-  barWeight: "120 g",
+  // bars vary. this is about the average (120 g)
+  barWeight: "4.2 oz",
   cureWeeks: 6,
 
   currency: "usd",
@@ -53,7 +53,7 @@ export type SoapStatus = "for-sale" | "curing" | "out-of-stock";
 export const STATUSES: { status: SoapStatus; title: string; blurb: string }[] = [
   {
     status: "for-sale",
-    title: "For sale",
+    title: "For Sale",
     blurb: "Cured, boxed and ready to send.",
   },
   {
@@ -63,7 +63,7 @@ export const STATUSES: { status: SoapStatus; title: string; blurb: string }[] = 
   },
   {
     status: "out-of-stock",
-    title: "Out of stock",
+    title: "Out of Stock",
     blurb: "Sold out for now, and back after the next batch.",
   },
 ];
@@ -81,7 +81,7 @@ export const contactTopics = [
 
 export const mainNav = [
   { href: "/shop", label: "Shop" },
-  { href: "/about", label: "Our story" },
+  { href: "/about", label: "Our Story" },
   { href: "/ingredients", label: "Ingredients" },
 ];
 
@@ -94,14 +94,14 @@ export const footerNav = [
   {
     title: "Shop",
     links: [
-      { href: "/shop", label: "All soaps" },
-      { href: "/cart", label: "Your cart" },
+      { href: "/shop", label: "All Soaps" },
+      { href: "/cart", label: "Your Cart" },
     ],
   },
   {
     title: "About",
     links: [
-      { href: "/about", label: "Our story" },
+      { href: "/about", label: "Our Story" },
       { href: "/ingredients", label: "Ingredients" },
       { href: "/faq", label: "FAQ" },
     ],
@@ -110,9 +110,9 @@ export const footerNav = [
     title: "Help",
     links: [
       { href: "/contact", label: "Contact" },
-      { href: "/shipping-returns", label: "Shipping & returns" },
+      { href: "/shipping-returns", label: "Shipping & Returns" },
       { href: "/privacy", label: "Privacy" },
-      { href: "/terms", label: "Terms of sale" },
+      { href: "/terms", label: "Terms of Sale" },
     ],
   },
 ];
@@ -139,6 +139,11 @@ export function inWords(n: number, capitalize = false) {
 
 export function formatPrice(price: number) {
   return "$" + price.toFixed(price % 1 === 0 ? 0 : 2);
+}
+
+// weights are kept in grams and shown in ounces: 118 is "4.2 oz"
+export function ounces(grams: number) {
+  return `${(grams / 28.3495).toFixed(1)} oz`;
 }
 
 // true while we only ship within the united states

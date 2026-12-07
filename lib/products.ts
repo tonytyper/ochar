@@ -135,14 +135,14 @@ function byShopOrder(a: ProductRow, b: ProductRow) {
 const NO_TABLE = ["42P01", "PGRST205"];
 
 // every product in the shop. uses the supabase products table when there is
-// one, and the catalogue at the bottom of this file when there isn't (no env
+// one, and the catalog at the bottom of this file when there isn't (no env
 // vars, no table, or an empty table). cached per request so a page and its
 // metadata share one query
 export const getProducts = cache(async (): Promise<Product[]> => {
   const supabase = getSupabase();
 
   if (!supabase) {
-    return CATALOGUE;
+    return CATALOG;
   }
 
   const { data, error } = await supabase
@@ -152,16 +152,16 @@ export const getProducts = cache(async (): Promise<Product[]> => {
 
   if (error && !NO_TABLE.includes(error.code)) {
     // in production this throws rather than quietly swapping in the stand-in
-    // catalogue: a page keeps its last good version, and checkout refuses
+    // catalog: a page keeps its last good version, and checkout refuses
     // instead of charging made-up prices
     if (process.env.NODE_ENV === "production") {
       throw new Error(`products query failed: ${error.message}`);
     }
-    console.warn(`products query failed, using the catalogue: ${error.message}`);
-    return CATALOGUE;
+    console.warn(`products query failed, using the catalog: ${error.message}`);
+    return CATALOG;
   }
   if (!data || data.length === 0) {
-    return CATALOGUE;
+    return CATALOG;
   }
 
   return (data as ProductRow[]).sort(byShopOrder).map(fromRow);
@@ -173,7 +173,7 @@ export async function getProduct(slug: string) {
 }
 
 // a few other bars to show under a product, starting after it in the
-// catalogue so each page suggests something different
+// catalog so each page suggests something different
 export async function getOtherProducts(slug: string, limit = 3) {
   const products = await getProducts();
   const at = products.findIndex((product) => product.slug === slug);
@@ -192,9 +192,9 @@ const BASE = [
   "Water",
 ];
 
-// the catalogue, used until there's a supabase products table. names, numbers,
+// the catalog, used until there's a supabase products table. names, numbers,
 // quantities and status come from the stock list; ingredients from the labels
-const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
+const CATALOG_ROWS: (ProductRow & { tone: ToneName })[] = [
   {
     id: "34",
     number: 34,
@@ -284,7 +284,7 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
     number: 2,
     slug: "neem-2",
     name: "Neem",
-    description: "Neem seed oil in a plain bar, with no scent and no colour.",
+    description: "Neem seed oil in a plain bar, with no scent and no color.",
     ingredients: [
       "Olive oil",
       "Shea butter",
@@ -548,4 +548,4 @@ const CATALOGUE_ROWS: (ProductRow & { tone: ToneName })[] = [
   },
 ];
 
-export const CATALOGUE: Product[] = CATALOGUE_ROWS.map(fromRow);
+export const CATALOG: Product[] = CATALOG_ROWS.map(fromRow);
