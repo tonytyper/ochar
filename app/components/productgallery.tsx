@@ -56,11 +56,11 @@ export default function ProductGallery({
                   behavior: "smooth",
                 })
               }
-              className="grid h-6 place-items-center px-0.5"
+              className="group/dot grid h-6 place-items-center px-0.5"
             >
               <span
-                className={`block h-1 transition-all duration-500 ${
-                  i === index ? "w-7 bg-primary" : "w-3 bg-line-strong"
+                className={`block h-1 transition-all duration-500 ease-gentle ${
+                  i === index ? "w-7 bg-primary" : "w-3 bg-line-strong group-hover/dot:bg-muted"
                 }`}
               />
             </button>

@@ -82,6 +82,22 @@
   --ease-gentle: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   --animate-rise: rise 900ms var(--ease-gentle) both;
+  --animate-pop: pop 300ms var(--ease-gentle) both;
+  --animate-drop: drop 280ms var(--ease-gentle) both;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.97);
+    }
+  }
+
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
 
   @keyframes rise {
     from {
@@ -150,6 +166,19 @@
   select {
     font: inherit;
     color: inherit;
+  }
+
+  /* tailwind's reset gives buttons the plain arrow */
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select,
+  label:has(> input[type="radio"], > input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 }
 
@@ -327,9 +356,67 @@
   }
 }
 
-@keyframes drawer {
-  from {
+/* native dialogs that animate in and out: .modal rises into the middle,
+   .drawer slides in from the right. the page behind fades dark either way */
+.modal,
+.drawer {
+  position: fixed;
+  transition:
+    opacity 320ms var(--ease-gentle),
+    transform 420ms var(--ease-gentle),
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+
+.modal {
+  inset: 0;
+  opacity: 0;
+  transform: translateY(1.5rem) scale(0.96);
+}
+
+.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+
+.drawer {
+  transform: translateX(100%);
+}
+
+.drawer[open] {
+  transform: none;
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.96);
+  }
+
+  .drawer[open] {
     transform: translateX(100%);
+  }
+}
+
+/* literal colors: older browsers don't pass custom properties to ::backdrop */
+.modal::backdrop,
+.drawer::backdrop {
+  background-color: rgb(42 27 31 / 0);
+  transition:
+    background-color 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    overlay 420ms allow-discrete,
+    display 420ms allow-discrete;
+}
+
+.modal[open]::backdrop,
+.drawer[open]::backdrop {
+  background-color: rgb(42 27 31 / 0.55);
+}
+
+@starting-style {
+  .modal[open]::backdrop,
+  .drawer[open]::backdrop {
+    background-color: rgb(42 27 31 / 0);
   }
 }
 

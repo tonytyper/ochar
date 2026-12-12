@@ -66,7 +66,7 @@ export default function CartDrawer({
       onClose={drawer.close}
       // a click on the dimmed backdrop lands on the dialog itself
       onClick={(event) => event.target === event.currentTarget && drawer.close()}
-      className="paper fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-108 p-0 outline-none text-ink shadow-[-30px_0_60px_-30px_rgb(43_31_27/0.45)] backdrop:bg-night/45 open:animate-[drawer_420ms_var(--ease-gentle)]"
+      className="drawer paper inset-y-0 right-0 left-auto m-0 h-dvh max-h-dvh w-full max-w-108 p-0 outline-none text-ink shadow-[-30px_0_60px_-30px_rgb(43_31_27/0.45)]"
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between border-b border-line px-6 py-5">
