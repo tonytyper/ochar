@@ -25,14 +25,11 @@ export const site = {
     // orders of this many bars or more, in any mix, ship free. smaller orders
     // are still allowed and pay the rates below
     freeFrom: 4,
-    // what an order under freeFrom pays, by its number of bars, in dollars.
-    // set from usps ground advantage commercial prices (oct 2026), about the
-    // middle zone: a bar is at most 150 g packed, so with the mailer 1-2 bars go
-    // under 1 lb and 3 under 2 lb
-    rates: [
-      { upTo: 2, price: 8 },
-      { upTo: 3, price: 10.5 },
-    ],
+    // what an order under freeFrom pays, in dollars: one flat price for 1 to 3
+    // bars. usps ground advantage costs us about $7.33-$8.95 for those through
+    // pirate ship (oct 2026), so this is a little under cost on purpose. more
+    // rows here would price by number of bars
+    rates: [{ upTo: 3, price: 5.99 }],
     // two-letter country codes stripe will accept a shipping address for
     countries: ["US"],
     processingDays: "2 to 4 business days",
