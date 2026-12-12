@@ -488,23 +488,6 @@ const CATALOG_ROWS: (ProductRow & { tone: ToneName })[] = [
     tone: "chamomile",
   },
   {
-    id: "22K-curing",
-    number: "22K",
-    // a second batch of 22K, still on the rack
-    slug: "unscented-22k-curing",
-    name: "Unscented",
-    description:
-      "Three soft blocks of yellow, mint and lilac, with no added scent.",
-    ingredients: [...BASE, "Purple mica", "Yellow mica", "Green mica"],
-    price: 7.99,
-    status: "curing",
-    quantity: 10,
-    weight: 102,
-    image_url: "/products/unscented-22k-curing-1.jpg",
-    gallery: ["/products/unscented-22k-curing-2.jpg"],
-    tone: "sage",
-  },
-  {
     id: "22P",
     number: "22P",
     slug: "unscented-22p",

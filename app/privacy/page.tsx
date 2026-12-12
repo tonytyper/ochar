@@ -162,8 +162,7 @@ export default function PrivacyPage() {
 
           <h2>Contact</h2>
           <p>
-            {legalName}, {site.location}. Email {mailto}
-            {site.mailingAddress ? `, or write to ${site.mailingAddress}` : ""}. See also our{" "}
+            {legalName}, {site.location}. Email {mailto}. See also our{" "}
             <Link href="/terms-of-use">terms of use</Link> and{" "}
             <Link href="/terms">terms of sale</Link>.
           </p>
