@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { cart, cartTotals, startCheckout, tooMany, useCart } from "@/lib/cart";
 import type { Product } from "@/lib/products";
-import { formatPrice, inWords, MAX_QUANTITY, site, usOnly } from "@/lib/site";
-import DiscountProgress from "./discountprogress";
+import { formatPrice, freeShippingNote, MAX_QUANTITY, usOnly } from "@/lib/site";
+import ShippingProgress from "./shippingprogress";
 import { Sprig } from "./ornament";
 import ProductImage from "./productart";
 import Quantity from "./quantity";
@@ -15,8 +15,6 @@ interface Props {
   checkoutEnabled: boolean;
   email: string;
 }
-
-const { minBars, percent } = site.discount;
 
 export default function CartView({ products, checkoutEnabled, email }: Props) {
   const lines = useCart();
@@ -32,7 +30,6 @@ export default function CartView({ products, checkoutEnabled, email }: Props) {
     items,
     subtotal,
     bars,
-    discount,
     shipping: shippingCost,
     total,
     blocked: soldOut,
@@ -156,32 +153,25 @@ export default function CartView({ products, checkoutEnabled, email }: Props) {
         <div className="border border-line bg-surface p-7 lg:sticky lg:top-32">
           <h2 className="text-[1.7rem]">Summary</h2>
           <div className="mt-5">
-            <DiscountProgress bars={bars} />
+            <ShippingProgress bars={bars} />
           </div>
           <dl className="mt-6 space-y-3 tabular-nums lining-nums">
             <div className="flex justify-between">
               <dt className="text-ink-soft">Subtotal</dt>
               <dd>{formatPrice(subtotal)}</dd>
             </div>
-            {discount > 0 && (
-              <div className="flex justify-between text-leaf">
-                <dt>
-                  {percent}% off {inWords(minBars)} or more bars
-                </dt>
-                <dd>&minus;{formatPrice(discount)}</dd>
-              </div>
-            )}
             <div className="flex justify-between">
               <dt className="text-ink-soft">Shipping</dt>
-              <dd>{formatPrice(shippingCost)}</dd>
+              <dd>{shippingCost ? formatPrice(shippingCost) : "Free"}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-4 text-[1.3rem]">
               <dt>Total</dt>
               <dd>{formatPrice(total)}</dd>
             </div>
           </dl>
+          <p className="mt-4 text-[0.95rem] text-ink-soft">{freeShippingNote()}</p>
           {usOnly && (
-            <p className="mt-3 text-[0.95rem] text-ink-soft">
+            <p className="mt-1 text-[0.95rem] text-ink-soft">
               We ship within the US only.
             </p>
           )}

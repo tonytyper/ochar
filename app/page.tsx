@@ -46,9 +46,14 @@ export default async function Home() {
     .filter((product) => product.in_stock)
     .sort((a, b) => Number(!a.image) - Number(!b.image));
   const curing = products.filter((product) => product.status === "curing");
-  // three different bars for the discount panel
+  // three different bars for the build-your-own-set panel
   const trio = forSale.filter((product) => product.image).slice(0, 3);
-  const { minBars, percent } = site.discount;
+  const minBars = site.shipping.freeFrom;
+  // "just $7.99 each" only while every bar costs the same
+  const prices = [...new Set(forSale.map((product) => product.price))];
+  const each = prices.length === 1
+    ? `just ${formatPrice(prices[0])} each`
+    : `from ${formatPrice(Math.min(...prices))} each`;
 
   const benefits = [
     {
@@ -68,8 +73,8 @@ export default async function Home() {
     },
     {
       icon: Tag,
-      title: `${percent}% Off ${inWords(minBars, true)} or More`,
-      text: "Mix any scents you like. It comes off in your cart.",
+      title: `Free Shipping on ${minBars}+ Bars`,
+      text: "Mix any scents you like, or pick the same one more than once.",
     },
   ];
 
@@ -113,21 +118,19 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* the bundle discount */}
+      {/* build your own set */}
       {trio.length === 3 && (
         <section className="bg-sunken">
           <div className="wrap grid items-center gap-12 py-20 lg:grid-cols-12 lg:gap-8 lg:py-24">
             <div className="lg:col-span-5">
               <h2 className="text-section">
-                {inWords(minBars, true)} Bars, {percent}% Off.
+                Build Your Own Set: Any {minBars} Bars, Free Shipping.
               </h2>
               <p className="mt-5 max-w-md text-[1.2rem] leading-relaxed text-ink-soft">
-                Pick any {inWords(minBars)} or more, in any mix of scents, and{" "}
-                {percent}% comes off the soap. No code to enter. A bar lasts
-                weeks, so it’s an easy way to stock up or share.
+                Pick any {minBars} of our handmade soaps for {each}.
               </p>
               <Link href="/shop" className="btn btn-primary mt-9">
-                Build your {inWords(minBars)}
+                Build your set
               </Link>
             </div>
             <div className="grid grid-cols-3 gap-3 lg:col-span-7 lg:gap-4">
@@ -281,8 +284,7 @@ export default async function Home() {
         <div className="wrap flex flex-col items-center py-16 text-center lg:py-20">
           <h2 className="text-section">Small Batches, Gone Quickly.</h2>
           <p className="mt-4 max-w-lg text-[1.15rem] text-ink-soft">
-            Each scent is made about ten bars at a time. Shipping starts at{" "}
-            {formatPrice(site.shipping.rates[0].price)}, and every order is
+            Each scent is made about ten bars at a time, and every order is
             packed by hand.
           </p>
           <Link href="/shop" className="btn btn-primary mt-8">

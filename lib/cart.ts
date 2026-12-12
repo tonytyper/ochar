@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { Product } from "@/lib/products";
-import { discountFor, MAX_QUANTITY, shippingCost } from "@/lib/site";
+import { MAX_QUANTITY, shippingCost, site } from "@/lib/site";
 
 // the cart only remembers which bars and how many. names and prices are
 // looked up fresh from the catalog, so a stale cart can't carry old prices
@@ -145,8 +145,9 @@ export function cartTotals(lines: CartLine[], products: Product[]) {
     (sum, { product, quantity }) => sum + product.price * quantity,
     0,
   );
-  const discount = discountFor(bars, subtotal);
   const shipping = shippingCost(bars);
+  // bars still to add for free shipping
+  const short = bars > 0 ? Math.max(site.shipping.freeFrom - bars, 0) : 0;
   // bars that can't be bought as the cart stands
   const blocked = items.filter(
     ({ product, quantity }) => !product.in_stock || tooMany(product, quantity),
@@ -155,9 +156,9 @@ export function cartTotals(lines: CartLine[], products: Product[]) {
     items,
     bars,
     subtotal,
-    discount,
     shipping,
-    total: subtotal - discount + shipping,
+    short,
+    total: subtotal + shipping,
     blocked,
   };
 }

@@ -1,8 +1,9 @@
-import { inWords, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
-// how close the cart is to the six-bar discount, as a row of six notches
-export default function DiscountProgress({ bars }: { bars: number }) {
-  const { minBars, percent } = site.discount;
+// how close the cart is to the four bars that unlock free shipping, as a row
+// of four notches
+export default function ShippingProgress({ bars }: { bars: number }) {
+  const minBars = site.shipping.freeFrom;
   const left = minBars - bars;
 
   return (
@@ -10,13 +11,11 @@ export default function DiscountProgress({ bars }: { bars: number }) {
       <p className="text-[0.98rem] text-ink-soft">
         {left > 0 ? (
           <>
-            Add {inWords(left)} more {left === 1 ? "bar" : "bars"} for{" "}
-            <span className="text-primary">{percent}% off</span> your soap.
+            Add {left} more {left === 1 ? "bar" : "bars"} to unlock{" "}
+            <span className="font-semibold text-primary">FREE shipping!</span>
           </>
         ) : (
-          <span className="text-leaf">
-            You’re getting {percent}% off for buying {inWords(minBars)} or more.
-          </span>
+          <span className="font-semibold text-leaf">You’ve unlocked FREE shipping!</span>
         )}
       </p>
       <div

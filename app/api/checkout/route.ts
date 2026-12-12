@@ -11,30 +11,6 @@ function fail(error: string, status = 400) {
   return NextResponse.json({ error }, { status });
 }
 
-// the stripe coupon for the bulk discount, made the first time it's needed
-// (separately in test and live mode). its id carries the terms, so changing
-// site.discount makes a new one
-async function discountCoupon(stripe: Stripe) {
-  const { minBars, percent } = site.discount;
-  const id = `ochar-${percent}-off-${minBars}-bars`;
-  try {
-    return (await stripe.coupons.retrieve(id)).id;
-  } catch (error) {
-    if ((error as { code?: string }).code !== "resource_missing") throw error;
-  }
-  try {
-    await stripe.coupons.create({
-      id,
-      percent_off: percent,
-      duration: "once",
-      name: `${percent}% off ${minBars}+ bars`,
-    });
-  } catch (error) {
-    // made by another checkout at the same moment
-    if ((error as { code?: string }).code !== "resource_already_exists") throw error;
-  }
-  return id;
-}
 
 // turns the cart into a stripe checkout page and hands back its url. prices
 // come from the catalog here on the server, never from the browser
@@ -124,16 +100,6 @@ export async function POST(request: NextRequest) {
   const bars = lineItems.reduce((sum, line) => sum + (line.quantity ?? 0), 0);
   const shippingAmount = Math.round(shippingCost(bars) * 100);
 
-  let coupon: string | undefined;
-  if (bars >= site.discount.minBars) {
-    try {
-      coupon = await discountCoupon(stripe);
-    } catch (error) {
-      console.error("stripe coupon failed:", error);
-      return fail("We couldn’t open the payment page. Please try again.", 502);
-    }
-  }
-
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -148,7 +114,9 @@ export async function POST(request: NextRequest) {
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            display_name: "USPS Ground Advantage",
+            display_name: shippingAmount === 0
+              ? "Free shipping (USPS Ground Advantage)"
+              : "USPS Ground Advantage",
             tax_behavior: "exclusive",
             tax_code: TAX_CODES.shipping,
             fixed_amount: {
@@ -162,8 +130,6 @@ export async function POST(request: NextRequest) {
           },
         },
       ],
-      // applies to the soap only, not shipping
-      discounts: coupon ? [{ coupon }] : undefined,
       automatic_tax: { enabled: taxEnabled() },
     });
 

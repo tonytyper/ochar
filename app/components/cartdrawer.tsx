@@ -12,8 +12,8 @@ import {
   useDrawerOpen,
 } from "@/lib/cart";
 import type { Product } from "@/lib/products";
-import { formatPrice, inWords, MAX_QUANTITY, site, usOnly } from "@/lib/site";
-import DiscountProgress from "./discountprogress";
+import { formatPrice, freeShippingNote, MAX_QUANTITY, usOnly } from "@/lib/site";
+import ShippingProgress from "./shippingprogress";
 import { Close } from "./icons";
 import ProductImage from "./productart";
 import Quantity from "./quantity";
@@ -92,7 +92,7 @@ export default function CartDrawer({
           <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
             <p className="font-display text-[1.8rem]">Your cart is empty.</p>
             <p className="mt-2 text-ink-soft">
-              {site.discount.percent}% off when you pick {inWords(site.discount.minBars)} or more.
+              {freeShippingNote()}
             </p>
             <Link href="/shop" onClick={drawer.close} className="btn btn-primary mt-8">
               Shop the soaps
@@ -103,7 +103,7 @@ export default function CartDrawer({
         {totals && totals.items.length > 0 && (
           <>
             <div className="border-b border-line px-6 py-4">
-              <DiscountProgress bars={totals.bars} />
+              <ShippingProgress bars={totals.bars} />
             </div>
 
             <ul className="flex-1 overflow-y-auto px-6">
@@ -181,21 +181,16 @@ export default function CartDrawer({
                   <dt className="text-ink-soft">Subtotal</dt>
                   <dd>{formatPrice(totals.subtotal)}</dd>
                 </div>
-                {totals.discount > 0 && (
-                  <div className="flex justify-between text-leaf">
-                    <dt>{site.discount.percent}% off</dt>
-                    <dd>&minus;{formatPrice(totals.discount)}</dd>
-                  </div>
-                )}
                 <div className="flex justify-between">
                   <dt className="text-ink-soft">Shipping</dt>
-                  <dd>{formatPrice(totals.shipping)}</dd>
+                  <dd>{totals.shipping ? formatPrice(totals.shipping) : "Free"}</dd>
                 </div>
                 <div className="flex justify-between pt-1.5 text-[1.25rem]">
                   <dt>Total</dt>
                   <dd>{formatPrice(totals.total)}</dd>
                 </div>
               </dl>
+              <p className="mt-2 text-[0.95rem] text-ink-soft">{freeShippingNote()}</p>
               <p className="mt-1 text-[0.9rem] text-muted">
                 {usOnly && "We ship within the US only. "}Any sales tax is added
                 at checkout.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/app/components/pageheader";
-import { formatPrice, shippingRates, site, usOnly } from "@/lib/site";
+import { shippingRates, site, usOnly } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Shipping and Returns",
@@ -33,15 +33,16 @@ export default function ShippingReturnsPage() {
 
           <h2>What It Costs</h2>
           <p>
-            Orders go by USPS Ground Advantage, with tracking. The cost depends on how many bars
-            are in the box:
+            Orders of {site.shipping.freeFrom} or more bars ship free, in any mix, including more
+            than one of the same soap. Smaller orders are welcome too, and pay a little for
+            shipping. Everything goes by USPS Ground Advantage, with tracking.
           </p>
           <table>
             <tbody>
               {shippingRates().map(({ label, price }) => (
                 <tr key={label}>
                   <td>{label}</td>
-                  <td>{formatPrice(price)}</td>
+                  <td>{price}</td>
                 </tr>
               ))}
             </tbody>

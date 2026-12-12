@@ -5,8 +5,8 @@ export const site = {
   legalName: "Ochar Soap",
   family: "the Tonoyans",
   motto: "Our goal is quality",
-  // the banner at the very top, beside the discount. empty it once the opening
-  // is over
+  // the banner at the very top, beside the free shipping. empty it once the
+  // opening is over
   opening: "Grand opening",
   description:
     "Homemade soap from the Tonoyan family, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
@@ -21,18 +21,17 @@ export const site = {
   cureWeeks: 6,
 
   currency: "usd",
-  // money off the soap (not shipping) once an order has this many bars
-  discount: { minBars: 6, percent: 10 },
   shipping: {
-    // what a customer pays, by the number of bars in the order. set from usps
-    // ground advantage commercial prices (oct 2026), about the middle zone. a
-    // bar is at most 150 g packed, so with the mailer 1-2 bars go under 1 lb,
-    // 3-5 under 2 lb and 6-8 under 3 lb. dollars
+    // orders of this many bars or more, in any mix, ship free. smaller orders
+    // are still allowed and pay the rates below
+    freeFrom: 4,
+    // what an order under freeFrom pays, by its number of bars, in dollars.
+    // set from usps ground advantage commercial prices (oct 2026), about the
+    // middle zone: a bar is at most 150 g packed, so with the mailer 1-2 bars go
+    // under 1 lb and 3 under 2 lb
     rates: [
       { upTo: 2, price: 8 },
-      { upTo: 5, price: 10.5 },
-      { upTo: 8, price: 12.5 },
-      { upTo: Infinity, price: 15 },
+      { upTo: 3, price: 10.5 },
     ],
     // two-letter country codes stripe will accept a shipping address for
     countries: ["US"],
@@ -150,47 +149,41 @@ export function ounces(grams: number) {
 export const usOnly =
   site.shipping.countries.length === 1 && site.shipping.countries[0] === "US";
 
-// shipping for an order of this many bars, in dollars
+// shipping for an order of this many bars, in dollars: free from freeFrom up
 export function shippingCost(bars: number) {
-  const { rates } = site.shipping;
-  if (bars <= 0) return 0;
+  const { rates, freeFrom } = site.shipping;
+  if (bars <= 0 || bars >= freeFrom) return 0;
   return (rates.find((rate) => bars <= rate.upTo) ?? rates[rates.length - 1]).price;
 }
 
-// the discount on an order, in dollars, rounded to the cent like stripe does
-export function discountFor(bars: number, subtotal: number) {
-  const { minBars, percent } = site.discount;
-  if (bars < minBars) return 0;
-  const cents = Math.round(subtotal * 100);
-  return Math.round((cents * percent) / 100) / 100;
+// "Free shipping on 4+ bars", for the banner
+export function freeShippingLine() {
+  return `Free shipping on ${site.shipping.freeFrom}+ bars`;
 }
 
-// "10% off six or more bars"
-export function discountLine() {
-  const { minBars, percent } = site.discount;
-  return `${percent}% off ${inWords(minBars)} or more bars`;
+// "Free shipping on orders of 4 or more bars.", for product pages and the cart
+export function freeShippingNote() {
+  return `Free shipping on orders of ${site.shipping.freeFrom} or more bars.`;
 }
 
-// the rates as rows to show: "One or two bars", $8
+// what smaller orders pay, as rows: "1 or 2 bars", $8. then "4 or more", free
 export function shippingRates() {
-  const { rates } = site.shipping;
-  return rates.map((rate, i) => {
+  const { rates, freeFrom } = site.shipping;
+  const rows = rates.map((rate, i) => {
     const from = i === 0 ? 1 : rates[i - 1].upTo + 1;
     const label =
-      rate.upTo === Infinity
-        ? `${inWords(from, true)} or more bars`
-        : rate.upTo === from + 1
-          ? `${inWords(from, true)} or ${inWords(rate.upTo)} bars`
-          : `${inWords(from, true)} to ${inWords(rate.upTo)} bars`;
-    return { label, price: rate.price };
+      rate.upTo === from ? `${from} ${from === 1 ? "bar" : "bars"}`
+        : rate.upTo === from + 1 ? `${from} or ${rate.upTo} bars`
+          : `${from} to ${rate.upTo} bars`;
+    return { label, price: formatPrice(rate.price) };
   });
+  return [...rows, { label: `${freeFrom} or more bars`, price: "Free" }];
 }
 
 // one sentence for the faq and product pages
 export function shippingSentence() {
-  const { rates } = site.shipping;
-  const [first, ...rest] = rates;
-  return `Shipping goes by the number of bars: ${formatPrice(first.price)} for ${
-    first.upTo === 1 ? "one" : `up to ${inWords(first.upTo)}`
-  }, rising to ${formatPrice(rest.length ? rest[rest.length - 1].price : first.price)} for a big order.`;
+  const smaller = shippingRates().slice(0, -1);
+  return `Shipping is free on orders of ${site.shipping.freeFrom} or more bars, in any mix. Smaller orders pay ${smaller
+    .map(({ label, price }) => `${price} for ${label}`)
+    .join(" or ")}.`;
 }

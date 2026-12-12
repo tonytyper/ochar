@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { drawer, useCartCount } from "@/lib/cart";
-import { discountLine, mainNav, secondaryNav, site } from "@/lib/site";
+import { freeShippingLine, mainNav, secondaryNav, site } from "@/lib/site";
 
 function isCurrent(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
@@ -84,7 +84,7 @@ export default function Navbar() {
             <span aria-hidden="true" className="hidden size-1.5 rotate-45 bg-accent sm:block" />
           </>
         )}
-        <span>{discountLine()}, any mix</span>
+        <span>{freeShippingLine()}</span>
       </Link>
 
       <header className="paper sticky top-0 z-40 border-b border-line">

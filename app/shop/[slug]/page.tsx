@@ -16,8 +16,8 @@ import {
 } from "@/lib/products";
 import { averageRating, getReviews } from "@/lib/reviews";
 import {
-  discountLine,
   formatPrice,
+  freeShippingNote,
   ounces,
   shippingSentence,
   site,
@@ -180,14 +180,13 @@ export default async function ProductPage({ params }: Props) {
               <li className="flex items-center gap-3">
                 <Parcel className="size-5 shrink-0 text-accent" />
                 <span>
-                  Sent within {shipping.processingDays} by USPS, from{" "}
-                  {formatPrice(shipping.rates[0].price)}
+                  Sent within {shipping.processingDays} by USPS
                   {usOnly && ". US addresses only"}
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Tag className="size-5 shrink-0 text-accent" />
-                {discountLine()}, any mix
+                <span className="font-semibold text-ink">{freeShippingNote()}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Return className="size-5 shrink-0 text-accent" />
