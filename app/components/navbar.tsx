@@ -102,21 +102,23 @@ export default function Navbar() {
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
           >
-            {/* three 2px bars, 4px apart: the outer two meet in the middle as an X */}
-            <span aria-hidden="true" className="flex h-3.5 w-5 flex-col justify-between">
+            {/* three hairlines drawn as borders: browsers round border widths
+                to whole screen pixels, so all three come out the same even with
+                display scaling. the outer two turn into an X when open */}
+            <span aria-hidden="true" className="flex w-5 flex-col gap-[5px]">
               <span
-                className={`block h-0.5 w-full bg-current transition-transform duration-300 ease-gentle ${
-                  open ? "translate-y-1.5 rotate-45" : ""
+                className={`block border-t border-current transition-transform duration-300 ease-gentle ${
+                  open ? "translate-y-[6px] rotate-45" : ""
                 }`}
               />
               <span
-                className={`block h-0.5 w-full bg-current transition-opacity duration-200 ${
+                className={`block border-t border-current transition-opacity duration-200 ${
                   open ? "opacity-0" : ""
                 }`}
               />
               <span
-                className={`block h-0.5 w-full bg-current transition-transform duration-300 ease-gentle ${
-                  open ? "-translate-y-1.5 -rotate-45" : ""
+                className={`block border-t border-current transition-transform duration-300 ease-gentle ${
+                  open ? "-translate-y-[6px] -rotate-45" : ""
                 }`}
               />
             </span>
