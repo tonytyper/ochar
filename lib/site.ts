@@ -11,10 +11,10 @@ export const site = {
   description:
     "Homemade soap from the Tonoyan family, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
-  // PLACEHOLDER: the postal address every marketing email has to show (us email
-  // law). a po box or a mailbox service is fine. no email is sent until it's
-  // filled in, so the club and the ready alerts stay off until then
-  mailingAddress: "",
+  // the postal address every marketing email has to show (us email law). it's
+  // printed at the bottom of each one, never on the website. emptying it turns
+  // all email off
+  mailingAddress: "5980 Agate Field Ct, Las Vegas, NV 89139",
   // the email club: one code per person for a percent off one order
   club: { name: "Ochar Club", percent: 15 },
   // shown in the footer, on the contact page and in the terms
