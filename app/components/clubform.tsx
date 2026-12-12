@@ -70,7 +70,7 @@ export default function ClubForm({ dark = false, onDone }: { dark?: boolean; onD
       <p className={`mt-2 text-[0.88rem] leading-snug ${muted}`}>
         One code per person, for one order. We’ll email now and then, and you can
         unsubscribe any time.{" "}
-        <Link href="/privacy" className="underline underline-offset-2">
+        <Link href="/privacy" className="link">
           Privacy
         </Link>
       </p>

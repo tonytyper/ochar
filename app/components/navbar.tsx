@@ -97,20 +97,26 @@ export default function Navbar() {
 
           <button
             type="button"
-            className="flex items-center gap-2.5 justify-self-start text-[0.8rem] uppercase tracking-[0.16em] text-ink-soft lg:hidden"
+            className="-ml-2 flex min-h-11 items-center gap-2.5 justify-self-start px-2 text-[0.8rem] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:text-primary lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((value) => !value)}
           >
-            <span aria-hidden="true" className="relative block h-2.5 w-5">
+            {/* three 2px bars, 4px apart: the outer two meet in the middle as an X */}
+            <span aria-hidden="true" className="flex h-3.5 w-5 flex-col justify-between">
               <span
-                className={`absolute left-0 top-0 h-px w-full bg-current transition-transform duration-300 ${
-                  open ? "translate-y-[5px] rotate-45" : ""
+                className={`block h-0.5 w-full bg-current transition-transform duration-300 ease-gentle ${
+                  open ? "translate-y-1.5 rotate-45" : ""
                 }`}
               />
               <span
-                className={`absolute bottom-0 left-0 h-px w-full bg-current transition-transform duration-300 ${
-                  open ? "-translate-y-[4px] -rotate-45" : ""
+                className={`block h-0.5 w-full bg-current transition-opacity duration-200 ${
+                  open ? "opacity-0" : ""
+                }`}
+              />
+              <span
+                className={`block h-0.5 w-full bg-current transition-transform duration-300 ease-gentle ${
+                  open ? "-translate-y-1.5 -rotate-45" : ""
                 }`}
               />
             </span>
@@ -148,7 +154,7 @@ export default function Navbar() {
           <nav
             id="mobile-menu"
             aria-label="Menu"
-            className="paper absolute inset-x-0 top-full border-b border-line shadow-[0_24px_40px_-24px_rgb(43_31_27/0.35)] lg:hidden"
+            className="paper absolute inset-x-0 top-full animate-drop border-b border-line shadow-[0_24px_40px_-24px_rgb(43_31_27/0.35)] lg:hidden"
           >
             <ul className="wrap flex flex-col py-6">
               {[...mainNav, ...secondaryNav].map((link) => (
@@ -159,7 +165,7 @@ export default function Navbar() {
                     aria-current={
                       isCurrent(pathname, link.href) ? "page" : undefined
                     }
-                    className="block py-3.5 font-display text-[1.9rem] leading-tight text-ink aria-[current=page]:text-primary"
+                    className="block py-3.5 font-display text-[1.9rem] leading-tight text-ink transition-colors hover:text-primary aria-[current=page]:text-primary"
                   >
                     {link.label}
                   </Link>

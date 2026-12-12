@@ -42,7 +42,9 @@ export default function ClubPopup() {
     setStored(KEYS.clubPopup, "1");
   }
 
-  if (seen !== null || quiet) return null;
+  // once it has come up it stays mounted, so it can fade out, and so someone
+  // who joins from it still sees the "you're in" message
+  if ((seen !== null && !due) || quiet) return null;
 
   return (
     <dialog
@@ -51,14 +53,14 @@ export default function ClubPopup() {
       tabIndex={-1}
       onClose={() => setStored(KEYS.clubPopup, "1")}
       onClick={(event) => event.target === event.currentTarget && close()}
-      className="paper m-auto w-[min(30rem,calc(100%-2rem))] p-0 text-ink outline-none backdrop:bg-night/45"
+      className="modal paper m-auto w-[min(30rem,calc(100%-2rem))] p-0 text-ink shadow-[0_40px_80px_-30px_rgb(43_31_27/0.6)] outline-none"
     >
       <div className="relative p-7 sm:p-9">
         <button
           type="button"
           onClick={close}
           aria-label="Close"
-          className="absolute right-3 top-3 grid size-10 place-items-center text-ink-soft hover:text-primary"
+          className="absolute right-3 top-3 grid size-10 place-items-center text-ink-soft transition-colors hover:text-primary"
         >
           <Close className="size-5" />
         </button>

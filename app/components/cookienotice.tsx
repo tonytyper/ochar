@@ -13,7 +13,7 @@ export default function CookieNotice() {
     <div
       role="region"
       aria-label="About cookies"
-      className="fixed inset-x-3 bottom-3 z-30 border border-line bg-surface p-4 shadow-[0_18px_40px_-20px_rgb(43_31_27/0.45)] sm:right-auto sm:max-w-sm"
+      className="fixed inset-x-3 bottom-3 z-30 animate-rise border border-line bg-surface p-4 shadow-[0_18px_40px_-20px_rgb(43_31_27/0.45)] sm:right-auto sm:max-w-sm"
     >
       <p className="text-[0.98rem] leading-snug text-ink-soft">
         We don’t use tracking or advertising cookies. Your cart is saved in your

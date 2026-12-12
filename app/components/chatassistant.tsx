@@ -52,7 +52,7 @@ export default function ChatAssistant({ products, clubOpen }: { products: Produc
           role="dialog"
           aria-label="Questions"
           onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
-          className="flex h-[min(34rem,calc(100dvh-6rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col border border-line bg-background shadow-[0_24px_50px_-20px_rgb(43_31_27/0.5)]"
+          className="flex h-[min(34rem,calc(100dvh-6rem))] w-[min(23rem,calc(100vw-1.5rem))] origin-bottom-right animate-pop flex-col border border-line bg-background shadow-[0_24px_50px_-20px_rgb(43_31_27/0.5)]"
         >
           <div className="flex items-center justify-between border-b border-line bg-primary px-4 py-3 text-parchment-50">
             <div>
@@ -63,7 +63,7 @@ export default function ChatAssistant({ products, clubOpen }: { products: Produc
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close questions"
-              className="grid size-9 place-items-center hover:text-apricot-200"
+              className="-mr-1 grid size-10 place-items-center transition-colors hover:text-apricot-200"
             >
               <Close className="size-5" />
             </button>
@@ -129,7 +129,7 @@ export default function ChatAssistant({ products, clubOpen }: { products: Produc
                 className="block w-full bg-surface px-4 py-3 text-[1rem] placeholder:text-muted/70"
               />
             </label>
-            <button type="submit" className="bg-primary px-4 text-[0.8rem] uppercase tracking-[0.14em] text-parchment-50 hover:bg-primary-hover">
+            <button type="submit" className="bg-primary px-4 text-[0.8rem] uppercase tracking-[0.14em] text-parchment-50 transition-colors hover:bg-primary-hover">
               Ask
             </button>
           </form>
@@ -138,7 +138,7 @@ export default function ChatAssistant({ products, clubOpen }: { products: Produc
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-[0.82rem] uppercase tracking-[0.14em] text-parchment-50 shadow-[0_14px_30px_-12px_rgb(43_31_27/0.6)] transition-colors hover:bg-primary-hover"
+          className="flex animate-pop items-center gap-2 rounded-full bg-primary px-5 py-3 text-[0.82rem] uppercase tracking-[0.14em] text-parchment-50 shadow-[0_14px_30px_-12px_rgb(43_31_27/0.6)] transition-colors hover:bg-primary-hover"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-5" aria-hidden="true">
             <path d="M4 5.5h16v10H9l-5 4v-14Z" strokeLinejoin="round" />
