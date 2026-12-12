@@ -12,8 +12,11 @@ const PAGES = [
   "/faq",
   "/contact",
   "/shipping-returns",
+  "/club",
   "/privacy",
   "/terms",
+  "/terms-of-use",
+  "/accessibility",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

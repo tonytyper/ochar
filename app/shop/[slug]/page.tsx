@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/app/components/addtocart";
 import Disclosure from "@/app/components/disclosure";
+import NotifyForm from "@/app/components/notifyform";
 import { Parcel, Return, Tag } from "@/app/components/icons";
 import ProductGallery from "@/app/components/productgallery";
 import ProductCard, { GRID } from "@/app/components/productcard";
@@ -24,6 +25,7 @@ import {
   siteUrl,
   usOnly,
 } from "@/lib/site";
+import { emailEnabled } from "@/lib/email";
 import { canSave } from "@/lib/supabase";
 
 export const revalidate = 300;
@@ -172,7 +174,13 @@ export default async function ProductPage({ params }: Props) {
                 inStock={product.in_stock}
                 status={product.status}
                 left={product.quantity}
+                canNotify={!product.in_stock && emailEnabled() && canSave()}
               />
+              {!product.in_stock && emailEnabled() && canSave() && (
+                <div className="mt-5">
+                  <NotifyForm slug={product.slug} title={product.title} />
+                </div>
+              )}
             </div>
 
             {/* what people want to know before they buy */}

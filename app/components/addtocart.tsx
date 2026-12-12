@@ -12,6 +12,7 @@ export default function AddToCart({
   inStock,
   status,
   left,
+  canNotify = false,
 }: {
   slug: string;
   price: number;
@@ -19,6 +20,8 @@ export default function AddToCart({
   status: SoapStatus;
   // bars on hand, if known
   left: number | null;
+  // the page shows an "email me when it's ready" form
+  canNotify?: boolean;
 }) {
   const max = Math.min(left ?? MAX_QUANTITY, MAX_QUANTITY);
   const [quantity, setQuantity] = useState(1);
@@ -37,11 +40,16 @@ export default function AddToCart({
         <p className="mt-3 text-[0.98rem] text-muted">
           {curing
             ? "On the curing rack now, and not ready to order yet."
-            : "Back after the next batch has cured."}{" "}
-          <Link href="/contact" className="link text-ink-soft">
-            Ask us
-          </Link>{" "}
-          and we’ll let you know when it’s ready.
+            : "Back after the next batch has cured."}
+          {!canNotify && (
+            <>
+              {" "}
+              <Link href="/contact" className="link text-ink-soft">
+                Ask us
+              </Link>{" "}
+              and we’ll let you know when it’s ready.
+            </>
+          )}
         </p>
       </div>
     );

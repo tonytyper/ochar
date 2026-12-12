@@ -74,6 +74,26 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
         ),
       },
       {
+        q: `What is the ${site.club.name}?`,
+        a: (
+          <p>
+            Our email club. Join with your email address and we’ll send you a one-time code
+            for {site.club.percent}% off the soap in one order, which you enter on the payment
+            page. We’ll also let you know when new batches are ready, and you can unsubscribe
+            any time. <Link href="/club">Join here</Link>.
+          </p>
+        ),
+      },
+      {
+        q: "Can I add a gift note?",
+        a: (
+          <p>
+            Yes. There’s a gift note box on the payment page, and we’ll tuck the note in with
+            your order.
+          </p>
+        ),
+      },
+      {
         q: "Can I return a bar?",
         a: (
           <p>

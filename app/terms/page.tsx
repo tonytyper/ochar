@@ -49,6 +49,13 @@ export default function TermsPage() {
             having a full refund.
           </p>
 
+          <h2>Discount Codes</h2>
+          <p>
+            You can enter one discount code per order on the payment page, such as an{" "}
+            {site.club.name} code. Codes come off the soap, not shipping or tax, and the rules
+            for each are in our <Link href="/terms-of-use">terms of use</Link>.
+          </p>
+
           <h2>Your Order</h2>
           <p>
             Your order is accepted once payment goes through and you’ve received your receipt. We
@@ -71,8 +78,7 @@ export default function TermsPage() {
 
           <h2>Governing Law</h2>
           <p>
-            These terms are governed by the laws of the United States and of the state where{" "}
-            {legalName} is registered.
+            These terms are governed by the laws of the State of Nevada and the United States.
           </p>
 
           <h2>Changes</h2>

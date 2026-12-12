@@ -159,6 +159,42 @@ alter table public.messages enable row level security;
 grant all on public.products, public.orders, public.messages to service_role;
 
 
+-- the ochar club and ready alerts -----------------------------------------
+-- both written with the secret key only, like orders. nobody can read them
+-- with the public key
+
+-- the optional gift note from the payment page
+alter table public.orders add column if not exists gift_note text;
+
+create table if not exists public.subscribers (
+  id            uuid primary key default gen_random_uuid(),
+  email         text not null unique,          -- lower case
+  promo_code    text,                          -- their one-time code, like OCHAR15-K7M2QX
+  promo_code_id text,                          -- stripe's id for that code
+  code_sent_at  timestamptz,                   -- when it was last emailed
+  token         uuid not null unique default gen_random_uuid(), -- for the unsubscribe link
+  subscribed    boolean not null default true, -- false once they unsubscribe
+  created_at    timestamptz not null default now(),
+  unsubscribed_at timestamptz
+);
+
+alter table public.subscribers enable row level security;
+
+create table if not exists public.restock_alerts (
+  id           uuid primary key default gen_random_uuid(),
+  email        text not null,
+  product_slug text not null,                  -- which bar, as in products.slug
+  token        uuid not null unique default gen_random_uuid(),
+  created_at   timestamptz not null default now(),
+  notified_at  timestamptz,                    -- set once the "it's ready" email is sent
+  unique (email, product_slug)
+);
+
+alter table public.restock_alerts enable row level security;
+
+grant all on public.subscribers, public.restock_alerts to service_role;
+
+
 -- reviews ------------------------------------------------------------------
 -- from the form on each bar's page, saved with the secret key. a review only
 -- shows on the site once you tick approved

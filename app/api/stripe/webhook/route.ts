@@ -79,4 +79,14 @@ async function saveOrder(stripe: Stripe, session: Stripe.Checkout.Session) {
   if (error) {
     throw new Error(error.message);
   }
+
+  // the optional gift note from the payment page, to pack with the order
+  const note = session.custom_fields?.find((field) => field.key === "gift_note")?.text?.value;
+  if (note) {
+    const { error: noteError } = await supabase
+      .from("orders")
+      .update({ gift_note: note })
+      .eq("stripe_session_id", session.id);
+    if (noteError) throw new Error(noteError.message);
+  }
 }

@@ -1,10 +1,29 @@
 import Link from "next/link";
 import { footerNav, inWords, site } from "@/lib/site";
+import ClubForm from "./clubform";
 import { Rule } from "./ornament";
 
-export default function Footer() {
+export default function Footer({ clubOpen }: { clubOpen: boolean }) {
   return (
     <footer className="mt-auto bg-night text-on-night">
+      {clubOpen && (
+        <div className="border-b border-on-night/12">
+          <div className="wrap grid gap-6 py-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="lg:col-span-5">
+              <h2 className="font-display text-[1.9rem] leading-tight text-apricot-200">
+                Join the {site.club.name}
+              </h2>
+              <p className="mt-2 text-on-night-muted">
+                {site.club.percent}% off your first order, and a note when new
+                batches come off the rack.
+              </p>
+            </div>
+            <div className="lg:col-span-6 lg:col-start-7">
+              <ClubForm dark />
+            </div>
+          </div>
+        </div>
+      )}
       <div className="wrap grid gap-14 pb-14 pt-20 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-5">
           <Link href="/" className="font-display text-[3.4rem] leading-none">
@@ -20,7 +39,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-7 lg:col-start-6">
           {footerNav.map((group) => (
             <div key={group.title}>
               <h2 className="font-serif text-[0.74rem] uppercase tracking-[0.18em] text-on-night-muted">

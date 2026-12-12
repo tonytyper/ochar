@@ -4,9 +4,14 @@ import {
   Fondamento,
   Noto_Serif_Armenian,
 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import CartDrawer from "@/app/components/cartdrawer";
+import ChatAssistant from "@/app/components/chatassistant";
+import ClubPopup from "@/app/components/clubpopup";
+import CookieNotice from "@/app/components/cookienotice";
 import Footer from "@/app/components/footer";
 import Navbar from "@/app/components/navbar";
+import { clubOpen } from "@/lib/club";
 import { getProducts } from "@/lib/products";
 import { site, siteUrl } from "@/lib/site";
 import { checkoutEnabled } from "@/lib/stripe";
@@ -65,6 +70,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const products = await getProducts();
+  const club = clubOpen();
 
   return (
     <html
@@ -82,8 +88,13 @@ export default async function RootLayout({
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer clubOpen={club} />
         <CartDrawer products={products} checkoutEnabled={checkoutEnabled()} />
+        <ChatAssistant products={products} clubOpen={club} />
+        <CookieNotice />
+        {club && <ClubPopup />}
+        {/* visitor counts without cookies or personal data */}
+        <Analytics />
       </body>
     </html>
   );

@@ -131,6 +131,17 @@ export async function POST(request: NextRequest) {
         },
       ],
       automatic_tax: { enabled: taxEnabled() },
+      // the box for an ochar club code (or any other code made in stripe)
+      allow_promotion_codes: true,
+      custom_fields: [
+        {
+          key: "gift_note",
+          label: { type: "custom", custom: "Gift note (optional)" },
+          type: "text",
+          optional: true,
+          text: { maximum_length: 255 },
+        },
+      ],
     });
 
     return NextResponse.json({ url: session.url });

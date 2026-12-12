@@ -114,6 +114,35 @@ browser, so a cart can't be edited to pay less.
 Catalog changes in Supabase show up on the site within five minutes. No
 redeploy needed.
 
+### 4. Email: the Ochar Club and "it's ready" alerts
+
+The club (15% off a first order, one code per email) and the "email me when
+it's ready" boxes on curing and sold-out bars send email through
+[Resend](https://resend.com). Until all of this is done, the club's forms and
+popup stay hidden and nothing is emailed.
+
+1. Put a postal address in `mailingAddress` in `lib/site.ts`. US email law
+   requires one in every marketing email. A PO box or mailbox service is fine.
+2. Create a Resend account, add the domain `ocharsoap.co`, and add the DNS
+   records Resend shows you in GoDaddy (**My Products → DNS**). Wait until
+   Resend says the domain is verified.
+3. In Resend, create an API key. In Vercel, add `RESEND_API_KEY` (secret),
+   `EMAIL_FROM` (for example `Ochar Soap <hello@ocharsoap.co>`), and
+   `CRON_SECRET` (any long random string, secret). Redeploy.
+4. Run `supabase/schema.sql` again in Supabase. It adds the `subscribers` and
+   `restock_alerts` tables and the orders' `gift_note` column.
+
+Each code is made in Stripe the moment someone joins, works once, and comes
+off the soap only. Who joined is in the `subscribers` table; `subscribed` turns
+false when someone unsubscribes. Vercel runs `/api/cron/restock` every day at
+9am Pacific (`vercel.json`) and emails people whose bar has come back.
+
+**Gift notes** from the payment page show in the `gift_note` column of
+`orders` (and in Stripe, on the payment).
+
+**Visitor counts:** turn on Web Analytics in the Vercel project. It uses no
+cookies.
+
 ## Before launch
 
 - [ ] Real values for everything marked `PLACEHOLDER` in `lib/site.ts`

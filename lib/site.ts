@@ -11,6 +11,12 @@ export const site = {
   description:
     "Homemade soap from the Tonoyan family, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
+  // PLACEHOLDER: the postal address every marketing email has to show (us email
+  // law). a po box or a mailbox service is fine. no email is sent until it's
+  // filled in, so the club and the ready alerts stay off until then
+  mailingAddress: "",
+  // the email club: one code per person for a percent off one order
+  club: { name: "Ochar Club", percent: 15 },
   // shown in the footer, on the contact page and in the terms
   location: "Las Vegas, Nevada",
   // full urls. leave one empty to hide its link
@@ -40,7 +46,7 @@ export const site = {
   },
 
   // shown at the top of the privacy and terms pages
-  policiesUpdated: "October 2026",
+  policiesUpdated: "December 11, 2026",
 };
 
 // where a bar is: on the shelf, on the curing rack, or gone until next time
@@ -91,6 +97,7 @@ export const footerNav = [
     title: "Shop",
     links: [
       { href: "/shop", label: "All Soaps" },
+      { href: "/club", label: "Ochar Club" },
       { href: "/cart", label: "Your Cart" },
     ],
   },
@@ -107,8 +114,15 @@ export const footerNav = [
     links: [
       { href: "/contact", label: "Contact" },
       { href: "/shipping-returns", label: "Shipping & Returns" },
-      { href: "/privacy", label: "Privacy" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { href: "/privacy", label: "Privacy Policy" },
       { href: "/terms", label: "Terms of Sale" },
+      { href: "/terms-of-use", label: "Terms of Use" },
+      { href: "/accessibility", label: "Accessibility" },
     ],
   },
 ];
@@ -151,6 +165,11 @@ export function shippingCost(bars: number) {
   const { rates, freeFrom } = site.shipping;
   if (bars <= 0 || bars >= freeFrom) return 0;
   return (rates.find((rate) => bars <= rate.upTo) ?? rates[rates.length - 1]).price;
+}
+
+// whether a bar has an added fragrance (unscented bars list no scent at all)
+export function hasScent(ingredients: string[]) {
+  return ingredients.some((ingredient) => /scent/i.test(ingredient));
 }
 
 // "Free shipping on 4+ bars", for the banner
