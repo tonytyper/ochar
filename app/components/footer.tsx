@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { footerNav, inWords, site } from "@/lib/site";
 import ClubForm from "./clubform";
+import { Facebook } from "./icons";
 import { Rule } from "./ornament";
 
 export default function Footer({ clubOpen }: { clubOpen: boolean }) {
@@ -68,7 +69,7 @@ export default function Footer({ clubOpen }: { clubOpen: boolean }) {
             &copy; {new Date().getFullYear()} {site.legalName}
             {site.location ? ` · Made by hand in ${site.location}` : ""}
           </p>
-          <p className="flex flex-wrap gap-x-6 gap-y-2">
+          <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <a
               href={`mailto:${site.email}`}
               className="transition-colors hover:text-on-night"
@@ -80,9 +81,11 @@ export default function Footer({ clubOpen }: { clubOpen: boolean }) {
                 href={site.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-on-night"
+                aria-label="Ochar Soap on Facebook"
+                title="Facebook"
+                className="-m-2 p-2 transition-colors hover:text-on-night"
               >
-                Facebook
+                <Facebook className="size-5" />
               </a>
             )}
             {site.instagram && (

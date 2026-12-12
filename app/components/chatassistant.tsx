@@ -55,10 +55,7 @@ export default function ChatAssistant({ products, clubOpen }: { products: Produc
           className="flex h-[min(34rem,calc(100dvh-6rem))] w-[min(23rem,calc(100vw-1.5rem))] origin-bottom-right animate-pop flex-col border border-line bg-background shadow-[0_24px_50px_-20px_rgb(43_31_27/0.5)]"
         >
           <div className="flex items-center justify-between border-b border-line bg-primary px-4 py-3 text-parchment-50">
-            <div>
-              <p className="font-display text-[1.25rem] leading-none">Questions?</p>
-              <p className="mt-1 text-[0.8rem] text-pomegranate-100">Automatic answers from our website</p>
-            </div>
+            <p className="font-display text-[1.35rem] leading-none">Questions?</p>
             <button
               type="button"
               onClick={() => setOpen(false)}
