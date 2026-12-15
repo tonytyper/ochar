@@ -3,11 +3,14 @@ import { site, siteUrl } from "@/lib/site";
 
 const apiKey = process.env.RESEND_API_KEY;
 const from = process.env.EMAIL_FROM;
+// the postal address printed at the bottom of every email (us email law). an
+// env var so the home address isn't in the public repo. never on the website
+const mailingAddress = process.env.MAILING_ADDRESS?.trim();
 
 // emails go out through resend. they stay off until there's a key, a sender,
-// and a postal address to print at the bottom (us email law requires one)
+// and a postal address to print at the bottom
 export function emailEnabled() {
-  return Boolean(apiKey && from && site.mailingAddress);
+  return Boolean(apiKey && from && mailingAddress);
 }
 
 function escape(text: string) {
@@ -33,7 +36,7 @@ export async function sendEmail(email: Email) {
 
   const footer = [
     email.reason,
-    `${site.legalName}, ${site.mailingAddress}`,
+    `${site.legalName}, ${mailingAddress}`,
   ];
   const text = [
     ...email.paragraphs,

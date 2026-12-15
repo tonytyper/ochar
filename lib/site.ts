@@ -11,10 +11,8 @@ export const site = {
   description:
     "Homemade soap from the Tonoyan family, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
-  // the postal address every marketing email has to show (us email law). it's
-  // printed at the bottom of each one, never on the website. emptying it turns
-  // all email off
-  mailingAddress: "[mailing address]",
+  // the postal address every marketing email must show is not here: it's the
+  // MAILING_ADDRESS env var, read in lib/email.ts, so it stays out of the repo
   // the email club: one code per person for a percent off one order
   club: { name: "Ochar Club", percent: 15 },
   // shown in the footer, on the contact page and in the terms

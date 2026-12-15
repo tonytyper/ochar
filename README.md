@@ -121,8 +121,9 @@ it's ready" boxes on curing and sold-out bars send email through
 [Resend](https://resend.com). Until all of this is done, the club's forms and
 popup stay hidden and nothing is emailed.
 
-1. Put a postal address in `mailingAddress` in `lib/site.ts`. US email law
-   requires one in every marketing email. A PO box or mailbox service is fine.
+1. In Vercel, add `MAILING_ADDRESS`: the postal address US email law requires
+   in every marketing email. A PO box or mailbox service is fine. It's a
+   variable rather than code so the address stays out of the repo.
 2. Create a Resend account, add the domain `ocharsoap.co`, and add the DNS
    records Resend shows you in GoDaddy (**My Products → DNS**). Wait until
    Resend says the domain is verified.
