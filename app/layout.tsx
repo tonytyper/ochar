@@ -49,7 +49,7 @@ const armenian = Noto_Serif_Armenian({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: `${site.legalName} | Handmade Soap with All-Natural Oils`,
+    default: `${site.legalName} | Handmade Armenian Soap from Las Vegas`,
     template: `%s | ${site.legalName}`,
   },
   description: site.description,

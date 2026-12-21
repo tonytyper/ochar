@@ -12,7 +12,7 @@ export const site = {
   // opening is over
   opening: "Grand opening",
   description:
-    "Handmade soap from the Tonoyan family in Las Vegas, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
+    "Ochar is the Armenian word for soap. Handmade by the Tonoyan family in Las Vegas with olive, coconut and castor oil and shea butter. Cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
   // the postal address every marketing email must show is not here: it's the
   // MAILING_ADDRESS env var, read in lib/email.ts, so it stays out of the repo
@@ -21,7 +21,7 @@ export const site = {
   // shown in the footer, on the contact page and in the terms
   location: "Las Vegas, Nevada",
   // full urls. leave one empty to hide its link
-  facebook: "https://www.facebook.com/profile.php?id=61593950889184",
+  facebook: "https://www.facebook.com/ocharsoap/",
   instagram: "https://www.instagram.com/ocharsoap/",
   // bars vary. this is about the average (120 g)
   barWeight: "4.2 oz",

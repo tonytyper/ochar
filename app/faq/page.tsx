@@ -7,7 +7,7 @@ import { inWords, shippingSentence, site, usOnly } from "@/lib/site";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Shipping, ingredients, sensitive skin and making a bar last. Answers to the questions we hear most.",
+    "What ochar means, shipping, ingredients, sensitive skin and making a bar last. Answers to the questions we hear most.",
 };
 
 const { shipping } = site;
@@ -111,6 +111,17 @@ const SECTIONS: { title: string; questions: { q: string; a: React.ReactNode }[] 
   {
     title: "The Soap",
     questions: [
+      {
+        q: "What does ochar mean?",
+        a: (
+          <p>
+            Ochar (<span lang="hy" className="font-armenian">օճառ</span>) is the
+            Armenian word for soap. Say it “oh-CHAR”, with the end rhyming with
+            “car”. Our Armenian soap is handmade by our family in Las Vegas, and
+            you can read more in <Link href="/about">our story</Link>.
+          </p>
+        ),
+      },
       {
         q: "Is there lye in your soap?",
         a: (

@@ -5,7 +5,7 @@ import PageHeader from "@/app/components/pageheader";
 import { inWords, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Our Story: A Family Soap Maker in Las Vegas",
+  title: "Our Story: Armenian Soap, Made in Las Vegas",
   description:
     "Ochar is the Armenian word for soap. We're the Tonoyans, and we make every bar ourselves.",
 };
@@ -74,6 +74,7 @@ export default function AboutPage() {
           </p>
           <p>
             The name is the easy part. Ochar is the Armenian word for soap.
+            Ours is Armenian soap, handmade in Las Vegas.
           </p>
         </div>
 

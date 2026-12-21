@@ -23,8 +23,9 @@ export default function HeroSection({ products }: { products: Product[] }) {
           Soap, Made Slowly and by Hand.
         </h1>
         <p className="mt-7 max-w-120 text-[1.3rem] leading-relaxed text-ink-soft animate-rise [animation-delay:90ms]">
-          Olive, coconut and castor oil, shea butter and a{" "}
-          {inWords(site.cureWeeks)}-week cure. Every bar is poured, cut and boxed by our family, about ten at a time.
+          Armenian soap from our family in Las Vegas, with olive, coconut and
+          castor oil, shea butter and a {inWords(site.cureWeeks)}-week cure. We
+          pour, cut and box every bar ourselves, about ten at a time.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-9 gap-y-5 animate-rise [animation-delay:180ms]">
           <Link href="/shop" className="btn btn-primary">
