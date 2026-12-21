@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { footerNav, inWords, site } from "@/lib/site";
 import ClubForm from "./clubform";
-import { Facebook } from "./icons";
+import { Facebook, Instagram } from "./icons";
 import { Rule } from "./ornament";
 
 export default function Footer({ clubOpen }: { clubOpen: boolean }) {
@@ -93,9 +93,11 @@ export default function Footer({ clubOpen }: { clubOpen: boolean }) {
                 href={site.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-colors hover:text-on-night"
+                aria-label="Ochar Soap on Instagram"
+                title="Instagram"
+                className="-m-2 p-2 transition-colors hover:text-on-night"
               >
-                Instagram
+                <Instagram className="size-5" />
               </a>
             )}
           </p>

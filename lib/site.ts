@@ -22,7 +22,7 @@ export const site = {
   location: "Las Vegas, Nevada",
   // full urls. leave one empty to hide its link
   facebook: "https://www.facebook.com/profile.php?id=61593950889184",
-  instagram: "",
+  instagram: "https://www.instagram.com/ocharsoap/",
   // bars vary. this is about the average (120 g)
   barWeight: "4.2 oz",
   cureWeeks: 6,

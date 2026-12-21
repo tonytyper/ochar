@@ -92,6 +92,17 @@ export function Facebook({ className = "size-5" }: IconProps) {
   );
 }
 
+// instagram's camera outline, drawn to sit beside the facebook mark
+export function Instagram({ className = "size-5" }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
+      <rect x="0.75" y="0.75" width="14.5" height="14.5" rx="4.25" />
+      <circle cx="8" cy="8" r="3.4" />
+      <circle cx="12.2" cy="3.8" r="0.95" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export function Chevron({ className, left = false }: IconProps & { left?: boolean }) {
   return (
     <Icon className={className}>
