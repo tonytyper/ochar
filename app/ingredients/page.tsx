@@ -34,7 +34,7 @@ const GLOSSARY = [
       { name: "Water", match: "water", text: "Carries the lye, then evaporates during the cure." },
       { name: "Vitamin E", match: "vitamin e", text: "An antioxidant that helps keep the oils fresh." },
       { name: "Sodium Lactate", match: "sodium lactate", text: "A salt made from lactic acid. It gives a harder bar that comes out of the mold cleanly." },
-      { name: "Aloe Vera Juice", match: "aloe", text: "Used in place of some of the water." },
+      { name: "Aloe Vera Juice", match: "aloe", text: "Used in place of water in some bars." },
       { name: "Glycerin", match: "glycerin", text: "Draws moisture to the skin." },
       { name: "Sugar", match: "sugar", text: "A pinch boosts the lather." },
     ],

@@ -229,8 +229,8 @@ function normalize(text: string) {
 function mentioned(question: string, products: Product[]) {
   const q = normalize(question);
   const numbers = [
-    ...[...q.matchAll(/(?:#|\bno |\bnumber )\s?(\d+[kp]?)\b/g)].map((m) => m[1]),
-    ...[...q.matchAll(/\b(\d+[kp])\b/g)].map((m) => m[1]),
+    ...[...q.matchAll(/(?:#|\bno |\bnumber )\s?(\d+[knp]?)\b/g)].map((m) => m[1]),
+    ...[...q.matchAll(/\b(\d+[knp])\b/g)].map((m) => m[1]),
   ];
   const byNumber = products.filter((p) => numbers.includes(p.number.toLowerCase()));
   if (byNumber.length) return byNumber;
@@ -248,7 +248,9 @@ function aboutProducts(found: Product[], question: string): Reply {
       links: [{ href: `/shop/${p.slug}`, label: `See ${p.title}` }],
     };
   }
-  const lines = found.slice(0, 4).map((p) => {
+  // ones they can buy now come first
+  const sorted = [...found].sort((a, b) => Number(b.in_stock) - Number(a.in_stock));
+  const lines = sorted.slice(0, 4).map((p) => {
     const where =
       p.status === "curing" ? "is curing and can’t be ordered yet"
         : !p.in_stock ? "is sold out for now"
@@ -256,8 +258,8 @@ function aboutProducts(found: Product[], question: string): Reply {
     return `${p.title} ${where}, ${formatPrice(p.price)}.`;
   });
   return {
-    text: lines.join(" "),
-    links: found.slice(0, 3).map((p) => ({ href: `/shop/${p.slug}`, label: p.title })),
+    text: lines.join(" ") + (sorted.length > 4 ? ` The shop has ${inWords(sorted.length - 4)} more.` : ""),
+    links: sorted.slice(0, 3).map((p) => ({ href: `/shop/${p.slug}`, label: p.title })),
   };
 }
 
