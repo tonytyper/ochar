@@ -1,3 +1,6 @@
+// business days to pack an order
+const handlingDays = { min: 2, max: 4 };
+
 // the facts about the business that show up around the site. anything marked
 // PLACEHOLDER is made up and needs a real answer before launch
 export const site = {
@@ -9,7 +12,7 @@ export const site = {
   // opening is over
   opening: "Grand opening",
   description:
-    "Homemade soap from the Tonoyan family, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
+    "Handmade soap from the Tonoyan family in Las Vegas, made with all-natural oils: olive, coconut and castor oil, and shea butter. Cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
   // the postal address every marketing email must show is not here: it's the
   // MAILING_ADDRESS env var, read in lib/email.ts, so it stays out of the repo
@@ -36,7 +39,8 @@ export const site = {
     rates: [{ upTo: 3, price: 5.99 }],
     // two-letter country codes stripe will accept a shipping address for
     countries: ["US"],
-    processingDays: "2 to 4 business days",
+    handlingDays,
+    processingDays: `${handlingDays.min} to ${handlingDays.max} business days`,
     // how long after delivery a wrong item can be reported. the only case
     // that gets a refund or replacement: all other sales are final
     claimDays: 14,

@@ -6,7 +6,7 @@ import { getProducts, type Product } from "@/lib/products";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Ingredients",
+  title: "Handmade Soap Ingredients",
   description:
     "Everything that goes into an ochar bar, and why. Oils, butters, color and scent, all named on the label.",
 };

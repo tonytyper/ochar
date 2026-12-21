@@ -49,15 +49,18 @@ const armenian = Noto_Serif_Armenian({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "ochar · homemade soap with all-natural oils",
-    template: "%s · ochar",
+    default: `${site.legalName} | Handmade Soap with All-Natural Oils`,
+    template: `%s | ${site.legalName}`,
   },
   description: site.description,
   openGraph: {
     type: "website",
-    siteName: "ochar",
+    siteName: site.legalName,
     locale: "en_US",
   },
+  // each page names its own address on the main domain, so copies at a vercel
+  // address don't count as a second site
+  alternates: { canonical: "./" },
 };
 
 export const viewport: Viewport = {

@@ -1,9 +1,11 @@
 import Link from "next/link";
+import JsonLd from "@/app/components/jsonld";
 import HeroSection from "@/app/components/herosection";
 import { Hourglass, Leaf, List, Tag } from "@/app/components/icons";
 import ProductCard, { GRID } from "@/app/components/productcard";
 import ProductImage from "@/app/components/productart";
 import { getProducts } from "@/lib/products";
+import { storeSchema } from "@/lib/schema";
 import { formatPrice, inWords, site } from "@/lib/site";
 
 // picks up catalog changes from supabase without a redeploy
@@ -80,6 +82,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={storeSchema()} />
       <HeroSection products={products} />
 
       {/* why ochar, in four lines */}

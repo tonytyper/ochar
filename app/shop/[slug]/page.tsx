@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCart from "@/app/components/addtocart";
+import JsonLd from "@/app/components/jsonld";
 import Disclosure from "@/app/components/disclosure";
 import NotifyForm from "@/app/components/notifyform";
 import { Parcel, Return, Tag } from "@/app/components/icons";
@@ -22,9 +23,9 @@ import {
   ounces,
   shippingSentence,
   site,
-  siteUrl,
   usOnly,
 } from "@/lib/site";
+import { productSchema, searchTitle } from "@/lib/schema";
 import { emailEnabled } from "@/lib/email";
 import { canSave } from "@/lib/supabase";
 
@@ -52,12 +53,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct(slug);
   if (!product) return {};
 
+  const title = searchTitle(product);
+  const size = product.weight ? ounces(product.weight) : `about ${site.barWeight}`;
+  const description = `${product.summary} Handmade cold process bar soap, ${size}, made in ${site.location}.`;
+
   return {
-    title: product.title,
-    description: product.summary,
+    title,
+    description,
     openGraph: {
-      title: `${product.title} · ochar`,
-      description: product.summary,
+      title: `${title} | ${site.legalName}`,
+      description,
       images: product.image ? [product.image] : undefined,
     },
   };
@@ -82,39 +87,9 @@ export default async function ProductPage({ params }: Props) {
   // whichever column is shorter stays in view while the other scrolls
   const stickyPhotos = photos.length <= 1;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    description: product.summary,
-    image: photos.length ? photos : undefined,
-    brand: { "@type": "Brand", name: "ochar" },
-    aggregateRating: reviews?.length
-      ? {
-          "@type": "AggregateRating",
-          ratingValue: averageRating(reviews).toFixed(1),
-          reviewCount: reviews.length,
-        }
-      : undefined,
-    offers: {
-      "@type": "Offer",
-      price: product.price.toFixed(2),
-      priceCurrency: site.currency.toUpperCase(),
-      availability: product.in_stock
-        ? "https://schema.org/InStock"
-        : "https://schema.org/OutOfStock",
-      url: `${siteUrl()}/shop/${product.slug}`,
-    },
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={productSchema(product, photos, reviews)} />
 
       <nav aria-label="Breadcrumb" className="wrap pt-8 lg:pt-10">
         <ol className="flex items-center gap-2.5 text-[0.95rem] text-muted">

@@ -8,7 +8,7 @@ import { freeShippingNote, inWords, site, STATUSES, type SoapStatus } from "@/li
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Shop",
+  title: "Shop Handmade Bar Soap",
   description:
     "Every ochar soap, with what's in it. Small-batch, cold process bars, cut and boxed by hand.",
 };
