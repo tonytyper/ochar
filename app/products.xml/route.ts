@@ -1,6 +1,6 @@
 import { getProducts, type Product } from "@/lib/products";
 import { absolute, searchTitle } from "@/lib/schema";
-import { shippingCost, site, siteUrl } from "@/lib/site";
+import { shippingCost, site, siteUrl, wasPrice } from "@/lib/site";
 
 // /products.xml: the feed google merchant center reads for free listings.
 // built from the live catalog, so prices and stock follow supabase
@@ -69,7 +69,13 @@ function item(product: Product, freeFrom: number) {
     ...product.gallery.map((photo) => tag("additional_image_link", absolute(photo))),
     // curing bars can't be bought yet, so they count as out of stock
     tag("availability", product.in_stock ? "in_stock" : "out_of_stock"),
-    tag("price", money(product.price)),
+    // google wants the old price in price and the lower one in sale_price
+    ...(wasPrice(product.price)
+      ? [
+          tag("price", money(wasPrice(product.price)!)),
+          tag("sale_price", money(product.price)),
+        ]
+      : [tag("price", money(product.price))]),
     tag("condition", "new"),
     tag("brand", site.legalName),
     // handmade, so there's no barcode

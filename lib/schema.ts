@@ -1,6 +1,6 @@
 import type { Product } from "@/lib/products";
 import { averageRating, type Review } from "@/lib/reviews";
-import { hasScent, shippingCost, site, siteUrl } from "@/lib/site";
+import { hasScent, shippingCost, site, siteUrl, wasPrice } from "@/lib/site";
 
 // what search engines read about the shop: schema.org data for the pages, and
 // the names used in titles and the google merchant feed
@@ -98,6 +98,15 @@ export function productSchema(product: Product, photos: string[], reviews: Revie
       "@type": "Offer",
       price: product.price.toFixed(2),
       priceCurrency: currency,
+      // lets google show the old price crossed out too
+      ...(wasPrice(product.price) && {
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          priceType: "https://schema.org/StrikethroughPrice",
+          price: wasPrice(product.price)!.toFixed(2),
+          priceCurrency: currency,
+        },
+      }),
       availability: product.in_stock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",

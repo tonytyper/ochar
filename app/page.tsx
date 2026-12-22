@@ -51,7 +51,7 @@ export default async function Home() {
   // three different bars for the build-your-own-set panel
   const trio = forSale.filter((product) => product.image).slice(0, 3);
   const minBars = site.shipping.freeFrom;
-  // "just $7.99 each" only while every bar costs the same
+  // "just $5.99 each" only while every bar costs the same
   const prices = [...new Set(forSale.map((product) => product.price))];
   const each = prices.length === 1
     ? `just ${formatPrice(prices[0])} each`

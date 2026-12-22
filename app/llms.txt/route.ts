@@ -10,6 +10,7 @@ import {
   siteUrl,
   STATUSES,
   usOnly,
+  wasPrice,
 } from "@/lib/site";
 
 // /llms.txt: a plain summary of the shop for ai assistants (llmstxt.org).
@@ -20,7 +21,8 @@ export const revalidate = 300;
 
 function soapLine(product: Product, base: string) {
   const facts = [
-    formatPrice(product.price),
+    formatPrice(product.price) +
+      (wasPrice(product.price) ? ` (was ${formatPrice(wasPrice(product.price)!)})` : ""),
     product.weight ? ounces(product.weight) : `about ${site.barWeight}`,
     hasScent(product.ingredients) ? "scented" : "no added scent",
     ...(product.ingredients.some((item) => /beeswax/i.test(item)) ? ["contains beeswax"] : []),

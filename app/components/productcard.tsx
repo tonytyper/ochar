@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/lib/products";
-import { formatPrice } from "@/lib/site";
+import Price from "./price";
 import ProductImage from "./productart";
 import QuickAdd from "./quickadd";
 
@@ -51,9 +51,10 @@ export default function ProductCard({
           <h3 className="text-[1.3rem] leading-tight text-ink transition-colors group-hover:text-primary sm:text-[1.55rem]">
             {product.title}
           </h3>
-          <span className="shrink-0 tabular-nums lining-nums text-ink-soft sm:text-lg">
-            {formatPrice(product.price)}
-          </span>
+          <Price
+            price={product.price}
+            className="shrink-0 tabular-nums lining-nums text-ink-soft sm:text-lg"
+          />
         </div>
         <p className="mt-1.5 hidden max-w-[34ch] text-[1rem] leading-snug text-ink-soft sm:block">
           {product.summary}

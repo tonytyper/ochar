@@ -11,6 +11,9 @@ export const site = {
   // the banner at the very top, beside the free shipping. empty it once the
   // opening is over
   opening: "Grand opening",
+  // the price every bar sold at before, shown crossed out next to a lower
+  // one. set it to 0 to stop showing it
+  wasPrice: 7.99,
   description:
     "Ochar is the Armenian word for soap. Handmade by the Tonoyan family in Las Vegas with olive, coconut and castor oil and shea butter. Cut and boxed by hand.",
   email: "ocharsoap@gmail.com",
@@ -147,6 +150,11 @@ const WORDS = "zero one two three four five six seven eight nine ten eleven twel
 export function inWords(n: number, capitalize = false) {
   const word = WORDS[n] ?? String(n);
   return capitalize ? word[0].toUpperCase() + word.slice(1) : word;
+}
+
+// the crossed-out price for a bar, or null if it isn't lower than before
+export function wasPrice(price: number) {
+  return price < site.wasPrice ? site.wasPrice : null;
 }
 
 export function formatPrice(price: number) {

@@ -12,6 +12,7 @@ import {
   useDrawerOpen,
 } from "@/lib/cart";
 import type { Product } from "@/lib/products";
+import Price from "./price";
 import { formatPrice, freeShippingNote, MAX_QUANTITY, usOnly } from "@/lib/site";
 import ShippingProgress from "./shippingprogress";
 import { Close } from "./icons";
@@ -135,7 +136,7 @@ export default function CartDrawer({
                       </span>
                     </div>
                     <p className="text-[0.9rem] text-muted">
-                      {formatPrice(product.price)} each
+                      <Price price={product.price} /> each
                     </p>
                     {!product.in_stock ? (
                       <p className="mt-1 text-[0.9rem] text-primary">

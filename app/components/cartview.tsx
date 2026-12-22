@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { cart, cartTotals, startCheckout, tooMany, useCart } from "@/lib/cart";
 import type { Product } from "@/lib/products";
+import Price from "./price";
 import { formatPrice, freeShippingNote, MAX_QUANTITY, usOnly } from "@/lib/site";
 import ShippingProgress from "./shippingprogress";
 import { Sprig } from "./ornament";
@@ -107,7 +108,7 @@ export default function CartView({ products, checkoutEnabled, email }: Props) {
                 </span>
               </div>
               <p className="text-[0.95rem] text-muted">
-                {formatPrice(product.price)} each
+                <Price price={product.price} /> each
               </p>
               {!product.in_stock ? (
                 <p className="mt-2 text-[0.95rem] text-primary">

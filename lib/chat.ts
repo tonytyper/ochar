@@ -2,7 +2,7 @@
 // answers from the site's own settings and soap list. no ai, nothing sent
 // anywhere, so it can't invent a promise. client-safe
 import type { Product } from "@/lib/products";
-import { freeShippingNote, formatPrice, hasScent, inWords, shippingSentence, site, usOnly } from "@/lib/site";
+import { freeShippingNote, formatPrice, hasScent, wasPrice, inWords, shippingSentence, site, usOnly } from "@/lib/site";
 
 export interface ChatLink {
   href: string;
@@ -255,7 +255,9 @@ function aboutProducts(found: Product[], question: string): Reply {
       p.status === "curing" ? "is curing and can’t be ordered yet"
         : !p.in_stock ? "is sold out for now"
           : p.quantity ? `is in stock, ${p.quantity} left` : "is in stock";
-    return `${p.title} ${where}, ${formatPrice(p.price)}.`;
+    const was = wasPrice(p.price);
+    const sale = was ? ` (was ${formatPrice(was)})` : "";
+    return `${p.title} ${where}, ${formatPrice(p.price)}${sale}.`;
   });
   return {
     text: lines.join(" ") + (sorted.length > 4 ? ` The shop has ${inWords(sorted.length - 4)} more.` : ""),

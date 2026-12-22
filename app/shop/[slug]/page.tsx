@@ -5,6 +5,7 @@ import AddToCart from "@/app/components/addtocart";
 import JsonLd from "@/app/components/jsonld";
 import Disclosure from "@/app/components/disclosure";
 import NotifyForm from "@/app/components/notifyform";
+import Price from "@/app/components/price";
 import { Parcel, Return, Tag } from "@/app/components/icons";
 import ProductGallery from "@/app/components/productgallery";
 import ProductCard, { GRID } from "@/app/components/productcard";
@@ -18,7 +19,6 @@ import {
 } from "@/lib/products";
 import { averageRating, getReviews } from "@/lib/reviews";
 import {
-  formatPrice,
   freeShippingNote,
   ounces,
   shippingSentence,
@@ -125,9 +125,7 @@ export default async function ProductPage({ params }: Props) {
               </a>
             )}
             <p className="mt-4 flex flex-wrap items-baseline gap-x-3">
-              <span className="text-[1.6rem] text-ink">
-                {formatPrice(product.price)}
-              </span>
+              <Price price={product.price} className="text-[1.6rem] text-ink" />
               <span className="text-muted">
                 ·{" "}
                 {product.weight ? ounces(product.weight) : `about ${site.barWeight}`}
