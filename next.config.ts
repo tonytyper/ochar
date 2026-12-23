@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-const nextConfig: NextConfig = {
-+  outputFileTracingIncludes: {
-+    "/social/**": ["./assets/**"],
-+  },
+  // the social slides read their fonts and logos from assets/ by a name
+  // built at run time, which the build can't trace on its own
+  outputFileTracingIncludes: {
+    "/social/**": ["./assets/**"],
+  },
   images: {
     // product photos served from the supabase product-images bucket
     remotePatterns: [

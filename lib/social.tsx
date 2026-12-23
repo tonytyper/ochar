@@ -31,6 +31,12 @@ async function font(file: string) {
   return readFile(join(process.cwd(), "assets", file));
 }
 
+// the real logo files from brand/logo, copied into assets/
+async function logo(file: string) {
+  const svg = await readFile(join(process.cwd(), "assets", file));
+  return `data:image/svg+xml;base64,${svg.toString("base64")}`;
+}
+
 // a photo as a data url, so the slide doesn't depend on satori fetching it
 async function photo(path: string | null) {
   if (!path) return null;
@@ -89,7 +95,7 @@ function Lozenge({ width = 0 }: { width?: number }) {
 
 // slide 1 for a soap: its box photo, name and price
 export async function coverSlide(product: Product) {
-  const image = await photo(product.image);
+  const [image, wordmark] = await Promise.all([photo(product.image), logo("ochar-wordmark-red.svg")]);
   return slide(
     <div
       style={{
@@ -104,7 +110,8 @@ export async function coverSlide(product: Product) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ fontFamily: "Fondamento", fontSize: 92, lineHeight: 1.1, color: C.red }}>ochar</div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={wordmark} width={246} height={104} alt="ochar" style={{ marginLeft: -20 }} />
         <div style={{ fontSize: 34, color: C.red }}>ocharsoap.co</div>
       </div>
       <div
@@ -147,16 +154,16 @@ export async function coverSlide(product: Product) {
   );
 }
 
-// what the sentence under the ingredient card says, from what's in the bar
+// the sentences under the ingredient card, one per line, from what's in the bar
 function addedNote(product: Product) {
   const colored = product.ingredients.some((item) => /mica|charcoal|titanium/i.test(item));
   if (!hasScent(product.ingredients) && !colored) {
-    return "We don't add any scent or color to this one.";
+    return ["We don't add any scent or color to this one."];
   }
   if (!hasScent(product.ingredients)) {
-    return "We don't add any scent to this one. The colors come from the micas on the list.";
+    return ["We don't add any scent to this one.", "The colors come from the micas on the list."];
   }
-  return "Everything in it is on the box label, the scent and colors too.";
+  return ["Everything in it is on the box label,", "the scent and colors too."];
 }
 
 // slide 2 for a soap: its ingredients, laid out like the label on the box
@@ -182,15 +189,26 @@ export async function ingredientsSlide(product: Product) {
         fontFamily: "Garamond",
       }}
     >
-      <div
-        style={{
-          fontFamily: "Fondamento",
-          fontSize: nameSize(`What's in ${product.title}`, 1700, 96),
-          lineHeight: 1.05,
-        }}
-      >
-        {`What's in ${product.title}`}
-      </div>
+      {/* a short name fits on one line; a long one goes under "What's in"
+          so no word is left alone on the second line */}
+      {`What's in ${product.title}`.length <= 18 ? (
+        <div style={{ fontFamily: "Fondamento", fontSize: 96, lineHeight: 1.05 }}>
+          {`What's in ${product.title}`}
+        </div>
+      ) : (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontFamily: "Fondamento",
+            fontSize: nameSize(product.title, 920, 96),
+            lineHeight: 1.05,
+          }}
+        >
+          <div>What&apos;s in</div>
+          <div>{product.title}</div>
+        </div>
+      )}
       <div
         style={{
           display: "flex",
@@ -210,10 +228,7 @@ export async function ingredientsSlide(product: Product) {
             border: `1px solid ${C.red}`,
           }}
         >
-          <div style={{ display: "flex", alignItems: "baseline", gap: 20, fontFamily: "Fondamento" }}>
-            <div style={{ fontSize: 80, lineHeight: 1, color: C.red }}>{`#${product.number}`}</div>
-            <div style={{ fontSize: 58, lineHeight: 1 }}>{product.name}</div>
-          </div>
+          <div style={{ fontFamily: "Fondamento", fontSize: 80, lineHeight: 1, color: C.red }}>Ingredients</div>
           <div style={{ display: "flex", gap: 48 }}>
             {columns.map((column, c) => (
               <div key={c} style={{ display: "flex", flexDirection: "column", width: 382 }}>
@@ -235,13 +250,18 @@ export async function ingredientsSlide(product: Product) {
           </div>
         </div>
       </div>
-      <div style={{ fontSize: 38, lineHeight: 1.45, color: C.inkSoft }}>{addedNote(product)}</div>
+      <div style={{ display: "flex", flexDirection: "column", fontSize: 38, lineHeight: 1.45, color: C.inkSoft }}>
+        {addedNote(product).map((line) => (
+          <div key={line}>{line}</div>
+        ))}
+      </div>
     </div>,
   );
 }
 
 // the last slide of every post: who makes the soap, the price and shipping
 export async function familySlide({ price, freeFrom }: { price: number; freeFrom: number }) {
+  const lockup = await logo("ochar-lockup-cream.svg");
   const row = (label: string, detail: string) => (
     <div
       style={{
@@ -272,17 +292,14 @@ export async function familySlide({ price, freeFrom }: { price: number; freeFrom
         textAlign: "center",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
-        <div style={{ fontFamily: "Fondamento", fontSize: 120, lineHeight: 1 }}>ochar</div>
-        <Lozenge width={64} />
-        <div style={{ fontStyle: "italic", fontSize: 34, color: C.rose }}>Our goal is quality</div>
-      </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={lockup} width={470} height={241} alt="ochar, Our goal is quality" />
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          marginTop: 56,
+          marginTop: 40,
           fontFamily: "Fondamento",
           fontSize: 88,
           lineHeight: 1.08,
@@ -305,7 +322,7 @@ export async function familySlide({ price, freeFrom }: { price: number; freeFrom
           textAlign: "left",
         }}
       >
-        {row(formatPrice(price), "every bar")}
+        {row(formatPrice(price), "for every bar")}
         {row("Free Shipping", `on ${freeFrom} or more bars`)}
       </div>
       <div style={{ flexGrow: 1 }} />
