@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+const nextConfig: NextConfig = {
++  outputFileTracingIncludes: {
++    "/social/**": ["./assets/**"],
++  },
   images: {
     // product photos served from the supabase product-images bucket
     remotePatterns: [
