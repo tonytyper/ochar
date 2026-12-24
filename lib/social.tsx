@@ -112,7 +112,7 @@ export async function coverSlide(product: Product) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={wordmark} width={246} height={104} alt="ochar" style={{ marginLeft: -20 }} />
-        <div style={{ fontSize: 34, color: C.red }}>ocharsoap.co</div>
+        <div style={{ fontSize: 52, lineHeight: 1, color: C.red }}>ocharsoap.co</div>
       </div>
       <div
         style={{
@@ -326,7 +326,7 @@ export async function familySlide({ price, freeFrom }: { price: number; freeFrom
         {row("Free Shipping", `on ${freeFrom} or more bars`)}
       </div>
       <div style={{ flexGrow: 1 }} />
-      <div style={{ fontFamily: "Fondamento", fontSize: 64, lineHeight: 1 }}>ocharsoap.co</div>
+      <div style={{ fontFamily: "Fondamento", fontSize: 80, lineHeight: 1 }}>ocharsoap.co</div>
       <div style={{ marginTop: 16, fontStyle: "italic", fontSize: 32, color: C.rose }}>Link in our bio</div>
     </div>,
   );
