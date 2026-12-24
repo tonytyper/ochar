@@ -112,7 +112,7 @@ export async function coverSlide(product: Product) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={wordmark} width={246} height={104} alt="ochar" style={{ marginLeft: -20 }} />
-        <div style={{ fontSize: 52, lineHeight: 1, color: C.red }}>ocharsoap.co</div>
+        <div style={{ fontSize: 64, lineHeight: 1, color: C.red }}>ocharsoap.co</div>
       </div>
       <div
         style={{
