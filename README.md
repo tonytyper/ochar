@@ -1,173 +1,99 @@
-# ochar
+# Ochar Soap
 
-The shop for ochar, homemade soap with all-natural oils from the Tonoyan family.
+Online store for my family's handmade soap business in Las Vegas. *Ochar* is the Armenian word for soap.
 
-Next.js 16 and Tailwind v4. Products, photos, orders and contact messages live
-in Supabase, payments go through Stripe Checkout, and the site is hosted on
-Vercel.
+**Live at [ocharsoap.co](https://www.ocharsoap.co)**, taking card payments since December 2026.
 
-## Running it
+![Ochar Soap](brand/social/ochar-share-1200x630.png)
+
+I designed, built, and maintain the whole site: storefront, database, payments, email, and deployment.
+
+## Features
+
+- **Shop** with 28 soaps, sorting, filters, and live stock (for sale, curing, or out of stock)
+- **Checkout** through Stripe, with promotion codes, gift notes, and sales tax by shipping address
+- **Inventory** that updates itself when an order is paid
+- **Email club** that sends each subscriber a one-time discount code
+- **Back-in-stock alerts** sent by a daily scheduled job
+- **Reviews** that stay hidden until approved, marked as verified when the email matches an order
+- **Search and sharing**: structured data, sitemap, and a Google Merchant Center product feed
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS v4 |
+| Database | Supabase (PostgreSQL) |
+| Payments | Stripe Checkout, webhooks, Stripe Tax |
+| Email | Resend |
+| Hosting | Vercel, with a daily cron job |
+
+## How an order works
+
+1. **The cart stores only product IDs and quantities.** It lives in the browser, and names and prices are always looked up fresh.
+2. **The server sets the price.** `POST /api/checkout` checks each item's price and stock against the catalog before opening a Stripe Checkout page, so an edited cart can't change what someone pays.
+3. **Stripe confirms the payment.** The webhook checks Stripe's signature before trusting the event.
+4. **The order and the stock change together.** A PostgreSQL function, `save_paid_order`, saves the order and lowers inventory in one transaction. Either both happen or neither does.
+5. **Repeat events are harmless.** Stripe can send the same event twice. Each checkout session is unique in the `orders` table, so stock is only taken once. If saving fails, the webhook returns an error and Stripe tries again.
+
+## Security and privacy
+
+- Row-level security is on for all 6 tables. The public key can read only products and approved reviews.
+- Orders, subscribers, alerts, and messages can be read or written only from the server.
+- Secrets live in environment variables and are never sent to the browser.
+- The scheduled job requires a secret token.
+- Every club and alert email has an unsubscribe link, including the one-click option in mail apps.
+
+## Project structure
+
+```
+app/
+  api/checkout/         creates the Stripe Checkout session
+  api/stripe/webhook/   records paid orders
+  api/cron/restock/     sends back-in-stock emails
+  shop/, cart/, club/   storefront pages
+  components/           shared UI
+lib/                    catalog, cart, Stripe, Supabase, email, site settings
+supabase/schema.sql     tables, security policies, and the order function
+supabase/seed.sql       the 28-soap catalog
+brand/                  logo, colors, and label files
+```
+
+## Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. Nothing needs setting up first: without any
-keys the shop runs on the catalog in `lib/products.ts`, and the cart offers "order by
-email" instead of card checkout.
+Open http://localhost:3000. No keys are needed: the shop runs on the catalog in `lib/products.ts`, and the cart offers ordering by email instead of card checkout.
 
-## Where to change things
+To turn on the connected services, copy `.env.example` to `.env.local` and fill in the ones you want:
 
-| What | Where |
+| Service | Variables | Setup |
+| --- | --- | --- |
+| Supabase | `NEXT_PUBLIC_SUPABASE_URL`<br>`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`<br>`SUPABASE_SECRET_KEY` | Run `supabase/schema.sql`, then `supabase/seed.sql`, in the SQL editor |
+| Stripe | `STRIPE_SECRET_KEY`<br>`STRIPE_WEBHOOK_SECRET` | Add a webhook to `/api/stripe/webhook` for `checkout.session.completed` and `checkout.session.async_payment_succeeded` |
+| Stripe Tax | `STRIPE_TAX=on` | Add a head office address and a tax registration first, or checkout fails |
+| Resend | `RESEND_API_KEY`<br>`EMAIL_FROM`<br>`MAILING_ADDRESS` | Verify the sending domain. Email stays off until all three are set |
+| Vercel | `CRON_SECRET`<br>`NEXT_PUBLIC_SITE_URL` | The daily job is set in `vercel.json` |
+
+To test payments locally, use a Stripe test key and forward events:
+
+```bash
+stripe listen --forward-to localhost:3000/api/stripe/webhook
+```
+
+Then pay with card `4242 4242 4242 4242`, any future date, and any CVC.
+
+## Running the shop
+
+| To change | Go to |
 | --- | --- |
-| Email, free shipping from four bars, smaller orders' shipping, bar weight, return window | `lib/site.ts` |
-| Colors and fonts | `app/globals.css` |
-| Products | the Supabase `products` table (until then, the bottom of `lib/products.ts`) |
-| Home page | `app/page.tsx` and `app/components/herosection.tsx` |
-| Our story, FAQ, ingredients | `app/about`, `app/faq`, `app/ingredients` |
-| Shipping, privacy and terms pages | `app/shipping-returns`, `app/privacy`, `app/terms` |
-
-Anything in `lib/site.ts` marked `PLACEHOLDER` was made up and needs a real
-answer before launch.
-
-## Setting up the services
-
-Do these in order. Each one works on its own, so the site can go live after
-step 3 and take payments later.
-
-### 1. Supabase: products, photos, orders
-
-1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste in `supabase/schema.sql` and run it. This makes
-   the `products`, `orders` and `messages` tables and the `product-images`
-   photo bucket.
-3. Run `supabase/seed.sql` to load the ten soaps from the stock list, then
-   keep them up to date in **Table Editor**: change `status` (`for-sale`,
-   `curing`, `out-of-stock`) and `quantity` as batches sell and cure.
-4. Upload photos under **Storage → product-images**. Put the file name (for
-   example `lavender-field.jpg`) in the bar's `image_url` column. Extra photos
-   go in `gallery`.
-5. Under **Project Settings → API Keys**, copy the project URL, the
-   publishable key and the secret key into `.env.local` (see `.env.example`).
-
-> `.env.local` still points at the old Supabase project, which no longer
-> exists. Replace those two lines with the new project's values. Until you
-> do, every page waits a few seconds for the dead address before falling back
-> to the catalog in the code, and `npm run build` fails on purpose (see "How it
-> fits together").
-
-**Photos.** Every bar is shown in a 4:3 landscape frame, cropped to fill. Use
-JPGs at least 2000px wide, with the bar roughly centered. If your camera shoots
-3:2, change `--aspect-photo` in `app/globals.css` to `3 / 2`. For a photo at
-the top of the home page, set `heroImage` in `lib/site.ts`.
-
-**Reviews** from each bar's page land in the `reviews` table, hidden. Tick
-`approved` to show one. Publish honest reviews whether they're good or bad, and
-only leave out spam and abuse.
-
-**Grand opening:** the banner comes from `opening` in `lib/site.ts`. Empty it
-when the opening is over.
-
-**Contact messages** land in the `messages` table. Supabase doesn't email you
-when one arrives. To get an email, add a Database Webhook on that table, or
-check the table now and then.
-
-### 2. Stripe: payments
-
-1. Create an account at [stripe.com](https://stripe.com) and stay in **test
-   mode** for now.
-2. **Developers → API keys**: copy the secret key (`sk_test_...`) into
-   `STRIPE_SECRET_KEY`. The cart's "Check out" button switches on once it's
-   set.
-3. Try it: add bars to the cart, check out, and pay with card
-   `4242 4242 4242 4242`, any future date and any CVC.
-4. **Developers → Webhooks → Add endpoint**:
-   `https://<your-site>/api/stripe/webhook`, listening for
-   `checkout.session.completed` and `checkout.session.async_payment_succeeded`.
-   Copy its signing secret into `STRIPE_WEBHOOK_SECRET`. Paid orders are then
-   saved to the Supabase `orders` table, and the bars sold come off each
-   soap's `quantity`. A soap that runs out moves to `out-of-stock`. (Locally:
-   `stripe listen --forward-to localhost:3000/api/stripe/webhook`.)
-5. **Settings → Customer emails**: turn on receipts for successful payments.
-   The thank-you page tells customers a receipt is coming.
-6. **Sales tax**: once you have a sales tax permit, set up Stripe Tax (head
-   office address, then a registration for each state you're registered in).
-   Then set `STRIPE_TAX=on` and redeploy. Stripe works out the rate from the
-   shipping address. It doesn't file returns for you.
-7. **Going live**: activate the account, then swap in the `sk_live_...` key
-   and make a live-mode webhook with its own signing secret.
-
-Prices are always taken from the catalog on the server, never from the
-browser, so a cart can't be edited to pay less.
-
-### 3. Vercel: hosting
-
-1. Push the repo to GitHub, then import it at
-   [vercel.com/new](https://vercel.com/new). Vercel recognizes Next.js on its
-   own.
-2. Add the environment variables from `.env.example` under **Settings →
-   Environment Variables**.
-3. Deploy. Add your domain under **Settings → Domains**, set
-   `NEXT_PUBLIC_SITE_URL` to it, and redeploy.
-
-Catalog changes in Supabase show up on the site within five minutes. No
-redeploy needed.
-
-### 4. Email: the Ochar Club and "it's ready" alerts
-
-The club (15% off a first order, one code per email) and the "email me when
-it's ready" boxes on curing and sold-out bars send email through
-[Resend](https://resend.com). Until all of this is done, the club's forms and
-popup stay hidden and nothing is emailed.
-
-1. In Vercel, add `MAILING_ADDRESS`: the postal address US email law requires
-   in every marketing email. A PO box or mailbox service is fine. It's a
-   variable rather than code so the address stays out of the repo.
-2. Create a Resend account, add the domain `ocharsoap.co`, and add the DNS
-   records Resend shows you in GoDaddy (**My Products → DNS**). Wait until
-   Resend says the domain is verified.
-3. In Resend, create an API key. In Vercel, add `RESEND_API_KEY` (secret),
-   `EMAIL_FROM` (for example `Ochar Soap <hello@ocharsoap.co>`), and
-   `CRON_SECRET` (any long random string, secret). Redeploy.
-4. Run `supabase/schema.sql` again in Supabase. It adds the `subscribers` and
-   `restock_alerts` tables and the orders' `gift_note` column.
-
-Each code is made in Stripe the moment someone joins, works once, and comes
-off the soap only. Who joined is in the `subscribers` table; `subscribed` turns
-false when someone unsubscribes. Vercel runs `/api/cron/restock` every day at
-9am Pacific (`vercel.json`) and emails people whose bar has come back.
-
-**Gift notes** from the payment page show in the `gift_note` column of
-`orders` (and in Stripe, on the payment).
-
-**Visitor counts:** turn on Web Analytics in the Vercel project. It uses no
-cookies.
-
-## Before launch
-
-- [ ] Real values for everything marked `PLACEHOLDER` in `lib/site.ts`
-- [ ] Real bars, prices, ingredients and photos in Supabase
-- [x] The About page and home page story rewritten in your own words
-- [ ] Shipping, privacy and terms pages read through, ideally by someone who
-      knows the rules where you're registered
-- [ ] One full test order in Stripe test mode, including the webhook
-- [ ] Stripe receipts switched on
-
-## How it fits together
-
-- **Pages** are server components. They call `getProducts()` from
-  `lib/products.ts` directly and are rebuilt every five minutes.
-- **Products** come from Supabase when the table exists and has rows. If it
-  doesn't, the catalog at the bottom of `lib/products.ts` is used.
-  If Supabase is set up but can't be reached, production pages keep their last
-  good version and checkout refuses, rather than quietly showing the in-code
-  catalog at made-up prices.
-- **The cart** lives in the browser's localStorage (`lib/cart.ts`). It only
-  stores which bars and how many. Names and prices are always looked up fresh.
-- **Checkout** (`app/api/checkout/route.ts`) builds a Stripe Checkout page from
-  the cart and sends the customer there. Afterwards they land on
-  `/checkout/success`, and Stripe calls `/api/stripe/webhook` to record the
-  order.
-- **Bars without a photo** are drawn as their paper label on a colored ground
-  (`app/components/productart.tsx`), colored by each bar's `tone`.
+| Stock, status, prices, descriptions | Supabase `products` table. Changes show within 5 minutes, with no redeploy |
+| Product photos | Supabase `product-images` bucket. Put the file name in `image_url`, and extra photos in `gallery` |
+| Reviews | Supabase `reviews` table. Tick `approved` to publish |
+| Contact messages | Supabase `messages` table |
+| Shipping rates, club discount, banner, social links | `lib/site.ts` |
+| Colors and fonts | `app/globals.css` and `app/layout.tsx` |
